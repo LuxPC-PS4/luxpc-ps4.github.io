@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" manifest="cache.manifest">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوکس پی سی | نصب کش آفلاین (۹.۰۰ تا ۹.۶۰ | GoldHEN v2.4b18.14)</title>
+  <script>history.replaceState(null, null, 'index.html');</script>
+  <style>
+
+    @font-face {
+      font-family: 'Aviny';
+      src: url('../fonts/aviny.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+      font-display: swap;
+    }
+    :root {
+      --bg: #eef4ff;
+      --surface: #ffffff;
+      --surface-hover: #f3f7ff;
+      --border: #c9daf6;
+      --text: #071a3d;
+      --muted: #475e84;
+      --accent: #0066ff;
+      --accent-dark: #004ecc;
+      --accent-soft: rgba(0, 102, 255, 0.10);
+      --ok: #059669;
+      --warn: #d97706;
+      --bad: #dc2626;
+      --shadow: 0 8px 24px rgba(7, 26, 61, 0.08);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--bg); }
+    body {
+      font-family: 'Aviny', Tahoma, "Segoe UI", system-ui, sans-serif;
+      background: radial-gradient(circle at top, #ffffff 0%, #eaf2ff 52%, #dce9ff 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 1.75rem 1.25rem 2.25rem;
+      letter-spacing: 0.01em;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: 100%; max-width: 980px; display: flex; flex-direction: column; gap: 1.15rem; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.85rem;
+      background: rgba(255, 255, 255, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0.8rem 1.25rem;
+      box-shadow: var(--shadow);
+    }
+    .brand-wrap { display: flex; align-items: center; gap: 0.75rem; }
+    .brand-logo { height: 42px; width: auto; display: block; }
+    .brand-sub { font-size: 1.15rem; color: var(--muted); border-right: 2px solid var(--border); padding-right: 0.75rem; }
+    .top-actions { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(0, 102, 255, 0.28);
+      padding: 0.28rem 0.9rem;
+      border-radius: 999px;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+    .badge-ok {
+      background: rgba(5, 150, 105, 0.10);
+      color: var(--ok);
+      border: 1px solid rgba(5, 150, 105, 0.30);
+    }
+    .back-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.3rem 0.95rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .back-btn:hover, .back-btn:focus {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      outline: none;
+    }
+    .hero { text-align: center; padding: 0.45rem 0; }
+    .hero-logo { height: 74px; width: auto; margin: 0 auto 0.55rem; display: block; }
+    .hero h1 { font-size: 2.35rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.35rem; color: var(--text); }
+    .hero h1 em { color: var(--accent); font-style: normal; }
+    .hero p { color: var(--muted); font-size: 1.2rem; line-height: 1.7; }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.3rem;
+      box-shadow: var(--shadow);
+    }
+    .section-title {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1rem;
+    }
+    .ok { color: var(--ok) !important; }
+    .warn { color: var(--warn) !important; }
+    .bad { color: var(--bad) !important; }
+    .store-footer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.15rem 1.35rem;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 0.75rem;
+      margin-top: 0.35rem;
+    }
+    .store-footer-info {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0.3rem;
+      font-size: 1.12rem;
+      line-height: 1.7;
+      color: var(--text);
+    }
+    .store-footer-note {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .phone-num {
+      display: inline-block;
+      direction: ltr;
+      unicode-bidi: embed;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+    .footer-logo { height: 48px; width: auto; display: block; }
+
+
+
+    .progress-label { color: var(--accent); font-size: 1.35rem; margin-bottom: 0.75rem; }
+    .progress-bar {
+      background: #f1f6ff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      height: 52px;
+      overflow: hidden;
+      position: relative;
+    }
+    .progress-fill {
+      background: linear-gradient(90deg, #0052cc, #0077ff);
+      height: 100%;
+      width: 0%;
+      transition: width 0.2s ease;
+    }
+    .progress-text {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text);
+      text-shadow: 0 1px 2px rgba(255, 255, 255, 0.7);
+    }
+    .status-message { color: var(--muted); font-size: 1.1rem; margin-top: 0.85rem; }
+  
+
+    #out, #console {
+      background: #0b1830 !important;
+      color: #e6f0ff !important;
+      border-color: #1e355e !important;
+    }
+
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="topbar">
+      <div class="brand-wrap"><img class="brand-logo" src="../img/logo-stack.png" alt="لوکس پی سی" /><span class="brand-sub">مرکز هاست PS4</span></div>
+      <div class="top-actions">
+        <span class="badge">کش آفلاین | ۹.۰۰ تا ۹.۶۰ | GoldHEN v2.4b18.14</span>
+        <a class="back-btn" href="../index.html">صفحه اصلی</a>
+      </div>
+    </div>
+
+    <div class="hero">
+      <h1>در حال نصب <em>کش آفلاین</em></h1>
+      <p>ذخیره فایل‌های هاست PSFree و GoldHEN v2.4b18.14 برای استفاده آفلاین</p>
+    </div>
+
+    <section class="panel">
+      <div class="progress-label" id="progress">در حال آماده‌سازی... لطفاً صبر کنید</div>
+      <div class="progress-bar" id="myProgress">
+        <div class="progress-fill" id="myBar"></div>
+        <div class="progress-text" id="progressText">0%</div>
+      </div>
+      <div class="status-message" id="cacheStatus">در حال بررسی و دانلود فایل‌های آفلاین...</div>
+    </section>
+  </div>
+
+  <script>
+  (function () {
+    var cache = window.applicationCache;
+    var progress = document.getElementById("progress");
+    var bar = document.getElementById("myBar");
+    var progressText = document.getElementById("progressText");
+    var cacheStatus = document.getElementById("cacheStatus");
+    var redirected = false;
+
+    function storageSet(value) {
+      try { localStorage.setItem("is900Cached", value ? "true" : "false"); } catch (e) {}
+    }
+    function show(msg, sub) {
+      if (progress) progress.textContent = msg;
+      if (sub && cacheStatus) cacheStatus.textContent = sub;
+    }
+    function setPct(v) {
+      var p = Math.max(0, Math.min(100, v));
+      if (bar) bar.style.width = p + "%";
+      if (progressText) progressText.textContent = p + "%";
+    }
+    function returnToHost(delay) {
+      if (redirected) return;
+      redirected = true;
+      setTimeout(function () { window.location.replace("index.html"); }, delay);
+    }
+
+    if (!cache || !document.documentElement.hasAttribute("manifest")) {
+      show("کش آفلاین در این مرورگر پشتیبانی نمی‌شود.", "در حال بازگشت به صفحه هاست...");
+      returnToHost(1500);
+      return;
+    }
+
+    cache.addEventListener("downloading", function () {
+      show("ذخیره‌سازی آفلاین شروع شد...", "لطفاً تا پایان دانلود مرورگر را نبندید.");
+      storageSet(false);
+    }, false);
+    cache.addEventListener("progress", function (event) {
+      if (event && event.total > 0) setPct(Math.round(100 * event.loaded / event.total));
+    }, false);
+    cache.addEventListener("cached", function () {
+      setPct(100);
+      show("کش آفلاین با موفقیت نصب شد!", "در حال ورود به صفحه هاست...");
+      storageSet(true);
+      returnToHost(900);
+    }, false);
+    cache.addEventListener("updateready", function () {
+      try { cache.swapCache(); } catch (e) {}
+      setPct(100);
+      show("کش آفلاین با موفقیت به‌روزرسانی شد!", "در حال ورود به صفحه هاست...");
+      storageSet(true);
+      returnToHost(900);
+    }, false);
+    cache.addEventListener("noupdate", function () {
+      setPct(100);
+      show("کش آفلاین از قبل آماده است.", "در حال ورود به صفحه هاست...");
+      storageSet(true);
+      returnToHost(500);
+    }, false);
+    cache.addEventListener("error", function () {
+      storageSet(false);
+      show("خطا در نصب کش آفلاین.", "در حال بازگشت به حالت آنلاین...");
+      returnToHost(1500);
+    }, false);
+    cache.addEventListener("obsolete", function () {
+      storageSet(false);
+      show("کش منقضی شده است.", "داده‌های مرورگر را پاک کرده و دوباره صفحه را باز کنید.");
+    }, false);
+
+    if (cache.status === cache.UPDATEREADY) {
+      try { cache.swapCache(); } catch (e) {}
+      setPct(100);
+      storageSet(true);
+      returnToHost(400);
+    } else if (cache.status === cache.IDLE) {
+      try { cache.update(); } catch (e) { returnToHost(750); }
+    }
+  }());
+  </script>
+</body>
+</html>

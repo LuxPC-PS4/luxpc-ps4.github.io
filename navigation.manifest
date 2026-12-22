@@ -1,0 +1,18 @@
+CACHE MANIFEST
+# luxpc-v5-centered-20261222
+# persian-ui-v3-20261222
+# aviny-font-v1-20261222
+# v1.0 (FW 9.00 - 14.02)
+
+CACHE:
+fonts/aviny.ttf
+index.html
+900/index.html
+1300/index.html
+1352/index.html
+1400/index.html
+css/version-selector.html
+
+img/logo-stack.png
+NETWORK:
+*
