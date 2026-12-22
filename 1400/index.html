@@ -115,25 +115,29 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1.15rem 1.35rem;
+      padding: 1.15rem 1.5rem;
       box-shadow: var(--shadow);
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 0.75rem;
+      justify-content: space-between;
+      gap: 1.25rem;
       margin-top: 0.35rem;
     }
     .store-footer-info {
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       gap: 0.3rem;
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       line-height: 1.7;
       color: var(--text);
+    }
+    .footer-spacer {
+      width: 78px;
+      flex-shrink: 0;
     }
     .store-footer-note {
       color: var(--muted);
@@ -147,7 +151,7 @@
       color: var(--accent);
       letter-spacing: 0.04em;
     }
-    .footer-logo { height: 48px; width: auto; display: block; }
+    .footer-logo { height: 78px; width: auto; display: block; flex-shrink: 0; }
 
 
 
@@ -202,12 +206,13 @@
     </section>
 
         <footer class="store-footer">
-      <div class="store-footer-info">
+      <img class="footer-logo" src="../img/logo-stack.png" alt="لوکس پی سی" />
+<div class="store-footer-info">
         <div><strong>آدرس:</strong> ساری، خیابان فرهنگ، پاساژ تقوی، واحد 46، فروشگاه مای کامپیوتر.</div>
         <div><strong>تلفن:</strong> <span dir="ltr" class="phone-num">011-33304242</span></div>
         <div class="store-footer-note">این بخش مخصوص کنسول‌های PS4 با فریمور ۱۴.۰۰ و ۱۴.۰۲ است.</div>
       </div>
-      <img class="footer-logo" src="../img/logo-stack.png" alt="لوکس پی سی" />
+      <div class="footer-spacer" aria-hidden="true"></div>
     </footer>
   </div>
 

@@ -116,25 +116,29 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1.15rem 1.35rem;
+      padding: 1.15rem 1.5rem;
       box-shadow: var(--shadow);
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 0.75rem;
+      justify-content: space-between;
+      gap: 1.25rem;
       margin-top: 0.35rem;
     }
     .store-footer-info {
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       gap: 0.3rem;
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       line-height: 1.7;
       color: var(--text);
+    }
+    .footer-spacer {
+      width: 78px;
+      flex-shrink: 0;
     }
     .store-footer-note {
       color: var(--muted);
@@ -148,7 +152,7 @@
       color: var(--accent);
       letter-spacing: 0.04em;
     }
-    .footer-logo { height: 48px; width: auto; display: block; }
+    .footer-logo { height: 78px; width: auto; display: block; flex-shrink: 0; }
 
 
 

@@ -115,25 +115,29 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1.15rem 1.35rem;
+      padding: 1.15rem 1.5rem;
       box-shadow: var(--shadow);
       display: flex;
-      flex-direction: column;
+      flex-direction: row;
       align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 0.75rem;
+      justify-content: space-between;
+      gap: 1.25rem;
       margin-top: 0.35rem;
     }
     .store-footer-info {
+      flex: 1;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
       gap: 0.3rem;
-      font-size: 1.12rem;
+      font-size: 1.15rem;
       line-height: 1.7;
       color: var(--text);
+    }
+    .footer-spacer {
+      width: 78px;
+      flex-shrink: 0;
     }
     .store-footer-note {
       color: var(--muted);
@@ -147,7 +151,7 @@
       color: var(--accent);
       letter-spacing: 0.04em;
     }
-    .footer-logo { height: 48px; width: auto; display: block; }
+    .footer-logo { height: 78px; width: auto; display: block; flex-shrink: 0; }
 
     .detect-box {
       margin: 1rem auto 0;
@@ -163,7 +167,7 @@
     .detect-box strong { color: var(--ok); }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
       gap: 1rem;
     }
     .card {
@@ -188,7 +192,7 @@
       font-size: 1.55rem;
       font-weight: 700;
       color: var(--accent);
-      direction: ltr;
+      direction: rtl;
       text-align: right;
     }
     .desc { font-size: 1.1rem; color: var(--muted); line-height: 1.65; }
@@ -215,39 +219,34 @@
     </header>
 
     <main class="grid">
-      <a class="card" href="./900/index.html">
-        <span class="fw">FW 9.00 – 9.60</span>
-        <span class="desc">پشتیبانی از نسخه‌های ۹.۰۰، ۹.۰۳ و ۹.۶۰ به‌همراه پیلودهای کاربردی</span>
+      <a class="card" href="./css/version-selector.html">
+        <span class="fw">فریمور ۹.۰ تا ۱۱.۰۲</span>
+        <span class="desc">انتخاب بین نسخه پایدار و جدید برای فریمور ۹.۰ تا ۱۱.۰۲</span>
       </a>
 
       <a class="card" href="./1300/index.html">
-        <span class="fw">FW 11.00 – 13.00</span>
-        <span class="desc">پشتیبانی از نسخه‌های ۱۱.۰۰ تا ۱۳.۰۰ (Lapse / Poops)</span>
+        <span class="fw">فریمور ۱۱.۰۰ تا ۱۳.۰۰</span>
+        <span class="desc">پشتیبانی از نسخه‌های ۱۱.۰۰ تا ۱۳.۰۰</span>
       </a>
 
       <a class="card" href="./1352/index.html">
-        <span class="fw">FW 13.02 – 13.52</span>
+        <span class="fw">فریمور ۱۳.۰۲ تا ۱۳.۵۲</span>
         <span class="desc">مخصوص دستگاه‌های با فریمور ۱۳.۰۲ تا ۱۳.۵۲</span>
       </a>
 
       <a class="card" href="./1400/index.html">
-        <span class="fw">FW 14.00 – 14.02</span>
+        <span class="fw">فریمور ۱۴.۰۰ تا ۱۴.۰۲</span>
         <span class="desc">مخصوص دستگاه‌های با فریمور ۱۴.۰۰ و ۱۴.۰۲</span>
-      </a>
-
-      <a class="card" href="./css/version-selector.html">
-        <span class="fw">نسخه جایگزین (9.00 – 11.02)</span>
-        <span class="desc">انتخاب بین نسخه پایدار و جدید برای ۹.۰۰ تا ۱۱.۰۲</span>
       </a>
     </main>
 
     <footer class="store-footer">
-      <div class="store-footer-info">
+      <img class="footer-logo" src="./img/logo-stack.png" alt="لوکس پی سی" />
+<div class="store-footer-info">
         <div><strong>آدرس:</strong> ساری، خیابان فرهنگ، پاساژ تقوی، واحد 46، فروشگاه مای کامپیوتر.</div>
         <div><strong>تلفن:</strong> <span dir="ltr" class="phone-num">011-33304242</span></div>
-        <div class="store-footer-note">پیش از اجرا، نسخه فریمور را از مسیر Settings > System > System Information بررسی کنید.</div>
       </div>
-      <img class="footer-logo" src="./img/logo-stack.png" alt="لوکس پی سی" />
+      <div class="footer-spacer" aria-hidden="true"></div>
     </footer>
   </div>
 
