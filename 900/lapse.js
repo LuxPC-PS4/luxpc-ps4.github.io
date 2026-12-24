@@ -1779,7 +1779,12 @@ export async function kexploit() {
         if (sysi('setuid', 0) == 0) {
             log("Not running kexploit again.");
             load_exploit_already();
-            //return;
+            setTimeout(function () {
+                try {
+                    var myPid = chain.syscall_int('getpid');
+                    if (myPid > 0) chain.syscall_void('kill', myPid, 9);
+                } catch (e) {}
+            }, 2000);
             return true;
         }
     }

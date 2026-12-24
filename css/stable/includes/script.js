@@ -71,7 +71,7 @@
 
     function jailbreakCountdown() {
         stopCountdown();
-        var countdown = 5;
+        var countdown = 2;
         label.textContent = 'اجرای خودکار تا ' + countdown + ' ثانیه دیگر...';
         timerId = setInterval(function () {
             countdown -= 1;

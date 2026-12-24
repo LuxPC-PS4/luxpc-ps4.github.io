@@ -58,12 +58,28 @@ function load_bin(data, exit) {
   mem.free(pthread_addr_addr);
 
   if (exit) {
-    fn.kill = new NativeFunction(0x25, "number");
+    exit_browser(2500);
+  }
+}
+
+function exit_browser(delayMs) {
+  try {
+    if (!fn.kill) fn.kill = new NativeFunction(0x25, "number");
     const pid = fn.getpid.invoke();
-    logger.info("GoldHEN loaded -- closing browser in 3s...");
-    setTimeout(function () {
-      try { fn.kill.invoke(pid, 9); } catch (e) {}
-    }, 3000);
+    logger.info("GoldHEN loaded -- closing browser...");
+    if (delayMs > 0) {
+      try { nsleep(delayMs * 1000000); } catch (e) {}
+    }
+    fn.kill.invoke(pid, 9);
+  } catch (e) {
+    try {
+      setTimeout(function () {
+        try {
+          if (!fn.kill) fn.kill = new NativeFunction(0x25, "number");
+          fn.kill.invoke(fn.getpid.invoke(), 9);
+        } catch (e2) {}
+      }, delayMs || 2000);
+    } catch (e3) {}
   }
 }
 //#endregion

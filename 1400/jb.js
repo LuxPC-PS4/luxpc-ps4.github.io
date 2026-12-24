@@ -32,22 +32,22 @@ const params = new URLSearchParams(location.search);
 
 function hostOk() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) m.innerHTML = "GoldHEN v2.4b18.14 Loaded ...";
+  if (m) m.innerHTML = "GoldHEN v2.4b18.14 با موفقیت اجرا شد...";
 }
 function hostFail() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
   if (m) {
-    m.innerHTML = "Failed to Load! Restart Your Console ...";
+    m.innerHTML = "اجرا ناموفق بود! کنسول را ریستارت کنید...";
     m.style.color = "yellow";
   }
 }
 function hostAlready() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) m.innerHTML = "GoldHEN is Already Loaded ...";
+  if (m) m.innerHTML = "GoldHEN از قبل روی کنسول فعال است...";
 }
 function hostRetry() {
   var m = document.getElementById("msgs") || document.getElementById("msg");
-  if (m) m.innerHTML = "Failed to Load! Reopen the Browser ...";
+  if (m) m.innerHTML = "اجرا ناموفق بود! مرورگر را ببندید و دوباره باز کنید...";
 }
 
 /* The retry notice. Two things lead here: the chain throws, or it stalls
@@ -280,7 +280,7 @@ if (SHOW_LOG && !SENT_HOME && document.body) {
     if (outEl) {
       outEl.removeAttribute("style");
       outEl.style.cssText =
-        "display:block;white-space:pre-wrap;overflow:auto;max-height:70vh;";
+        "display:block;white-space:pre-wrap;overflow:auto;height:160px;max-height:26vh;";
     }
     if (stateEl) {
       stateEl.removeAttribute("style");
@@ -406,7 +406,7 @@ let mainMf = null,
         document.body.classList.add("log");
       } catch (e) {}
 
-      state("not a PS4 browser - debug mode", "warn");
+      state("مرورگر فعلی مربوط به پلی‌استیشن ۴ نیست", "warn");
 
       mark(
         "NONPS4-DEBUG",
@@ -473,7 +473,7 @@ let mainMf = null,
     if (params.get("afterglow") && SUPPORTED.indexOf(fwKey) < 0) {
       mark("FW-UNSUPPORTED", fwKey + " -- this build has a kernel stage for "
            + SUPPORTED.join(", ") + " only");
-      state("firmware " + fwKey + " is not supported", "fail");
+      state("فریمور " + fwKey + " پشتیبانی نمی‌شود", "bad");
       showNotice(
         "This build has a kernel stage for firmware " + SUPPORTED.join(", ") +
         " only. Detected " + fwKey + " - nothing was run.",
@@ -492,7 +492,7 @@ let mainMf = null,
     const PRIMITIVE_ONLY = params.get("stop") === "primitive";
 
     if (PRIMITIVE_ONLY) {
-      state("testing WebKit primitive...", "warn");
+      state("در حال تست هسته اکسپلویت...", "warn");
 
       await new Promise(function (resolve) {
         setTimeout(resolve, 0);
@@ -663,7 +663,7 @@ let mainMf = null,
     );
 
 
-    state("running the primitive...", "warn");
+    state("در حال آماده‌سازی هسته اکسپلویت...", "warn");
     await new Promise((r) => setTimeout(r, 0));
 
     const PRIMITIVE_LOUD = /FAIL|ERROR|THREW|RETRY|ABORT|PASS/i;
@@ -986,6 +986,14 @@ let mainMf = null,
           mark("JB-ALREADY", "kernel already patched -- afterglow skipped");
           endWatchdog();
           hostAlready();
+          if (mainArmed && stubAddr.has(SYS.kill)) {
+            mark("AUTO-EXIT", "closing browser in 2s...");
+            await new Promise(function (r) { setTimeout(r, 2000); });
+            try {
+              const myPid = sc(SYS.getpid).i32;
+              if (myPid > 0) sc(SYS.kill, myPid, 9);
+            } catch (e) {}
+          }
           try {
             if (mainArmed && mainMf && mainOrig && p) {
               p.write8(mainMf, mainOrig);

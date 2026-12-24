@@ -4,6 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>لوکس پی سی | اجرای جیلبریک ۱۴.۰۰ تا ۱۴.۰۲</title>
+  <link rel="icon" type="image/png" href="../img/logo-stack.png" />
+  <link rel="shortcut icon" type="image/png" href="../img/logo-stack.png" />
   <style>
 
     @font-face {
@@ -155,7 +157,7 @@
 
 
 
-    body { padding: 1.25rem; overflow: hidden; }
+    body { padding: 1.25rem; }
     #state { font-size: 1.55rem; font-weight: 700; color: var(--accent); margin: 0.25rem 0; }
     #out {
       background: var(--surface);
@@ -165,7 +167,8 @@
       font-family: Consolas, "Liberation Mono", monospace;
       font-size: 13px;
       line-height: 1.5;
-      height: calc(100vh - 175px);
+      height: 170px;
+      max-height: 28vh;
       overflow-y: auto;
       padding: 1rem;
       white-space: pre-wrap;
@@ -176,7 +179,8 @@
     #msgs { color: var(--muted); font-size: 1.2rem; min-height: 1.5rem; }
     body.done #state, body.done #msgs { color: var(--ok); }
     body.fail #state, body.fail #msgs { color: var(--bad); }
-    #out { height: calc(100vh - 210px); }
+    #out { height: 160px;
+      max-height: 26vh; }
   
 
     #out, #console {
@@ -199,6 +203,14 @@
     <div id="state">در حال بارگذاری جیلبریک...</div>
     <div id="msgs"></div>
     <div id="out"></div>
+    <footer class="store-footer">
+      <img class="footer-logo" src="../img/logo-stack.png" alt="لوکس پی سی" />
+      <div class="store-footer-info">
+        <div><strong>آدرس:</strong> ساری، خیابان فرهنگ، پاساژ تقوی، واحد 46، فروشگاه مای کامپیوتر.</div>
+        <div><strong>تلفن:</strong> <span dir="ltr" class="phone-num">011-33304242</span></div>
+      </div>
+      <div class="footer-spacer" aria-hidden="true"></div>
+    </footer>
   </div>
 <script type="module">import "./jb.js";</script>
 <script>

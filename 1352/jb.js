@@ -160,7 +160,7 @@ let allDone = false,
     mark("BUILD", "jb=skipjb2 base=ef1670a");
     mark("FW", key || "(not a PS4 UA)");
     if (!off) {
-      state("no offsets for this firmware", "bad");
+      state("آفست این فریمور یافت نشد", "bad");
       return;
     }
     const fwKey = key || "unknown";
@@ -305,7 +305,7 @@ let allDone = false,
     if (retryCount() > 0)
       mark("AUTO-RELOAD-RESUME", "reload=" + retryCount() + "/" + RETRY_MAX);
 
-    state("running the primitive...", "warn");
+    state("در حال آماده‌سازی هسته اکسپلویت...", "warn");
     await new Promise((r) => setTimeout(r, 0));
 
     const PRIMITIVE_LOUD = /FAIL|ERROR|THREW|RETRY|ABORT|PASS/i;
@@ -3824,7 +3824,7 @@ let allDone = false,
     }
   } catch (e) {
     mark("THREW", e && e.message ? e.message : String(e));
-    state("threw", "bad");
+    state("خطا در اجرا — در حال بررسی...", "bad");
   } finally {
     try {
       if (jbRestoreHook) jbRestoreHook("finally");
@@ -3846,7 +3846,7 @@ let allDone = false,
       mark("PIN-RESTORE-THREW", (e4 && e4.message) || String(e4));
     }
     try {
-      if (payloadRunning && allDone && mainArmed && stubAddr.has(SYS.kill)) {
+      if ((payloadRunning || jailbroken) && allDone && mainArmed && stubAddr.has(SYS.kill)) {
         mark("AUTO-EXIT", "closing browser in 3s...");
         await new Promise(function (res) { setTimeout(res, 3000); });
         const myPid = sc(SYS.getpid).i32;
