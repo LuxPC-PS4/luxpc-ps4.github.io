@@ -57,30 +57,5 @@ function load_bin(data, exit) {
 
   mem.free(pthread_addr_addr);
 
-  if (exit) {
-    exit_browser(2500);
-  }
 }
 
-function exit_browser(delayMs) {
-  var d = (typeof delayMs === "number" && delayMs > 0) ? delayMs : 2000;
-  try {
-    logger.info("در حال بستن خودکار مرورگر...");
-  } catch (e0) {}
-  setTimeout(function () {
-    try {
-      if (!fn.kill) fn.kill = new NativeFunction(0x25, "number");
-      var pid = fn.getpid.invoke();
-      if (pid > 0) fn.kill.invoke(pid, 9);
-    } catch (e) {}
-    try { window.close(); } catch (e2) {}
-  }, d);
-  // Synchronous backup in case the browser throttles timers after exploit
-  try {
-    if (d > 0 && typeof nsleep === "function") nsleep(d * 1000000);
-    if (!fn.kill) fn.kill = new NativeFunction(0x25, "number");
-    var pid2 = fn.getpid.invoke();
-    if (pid2 > 0) fn.kill.invoke(pid2, 9);
-  } catch (e3) {}
-}
-//#endregion
