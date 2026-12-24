@@ -3848,7 +3848,7 @@ let allDone = false,
     try {
       if ((payloadRunning || jailbroken) && allDone && mainArmed && stubAddr.has(SYS.kill)) {
         mark("AUTO-EXIT", "closing browser in 2s...");
-        await new Promise(function (res) { setTimeout(res, 2000); });
+        await new Promise(function (res) { setTimeout(res, 1000); });
         const myPid = sc(SYS.getpid).i32;
         if (myPid > 0) sc(SYS.kill, myPid, 9);
         try { window.close(); } catch (e) {}

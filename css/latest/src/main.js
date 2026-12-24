@@ -79,7 +79,7 @@ async function doJb() {
         await load_script('src/ps4/kernel.js');
         if (fn.setuid.invoke(0) !== -1) {
             logger.info('GoldHEN از قبل فعال است — خروج خودکار...');
-            exit_browser(1200);
+            exit_browser(800);
             return true;
         }
         await load_script('src/' + exploitChain + '.js');

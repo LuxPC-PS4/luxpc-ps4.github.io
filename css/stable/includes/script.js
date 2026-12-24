@@ -46,14 +46,14 @@
         logQueue.length = 0;
         output.textContent += chunk;
         var lines = output.textContent.split('\n');
-        if (lines.length > 60) output.textContent = lines.slice(-60).join('\n');
+        if (lines.length > 30) output.textContent = lines.slice(-30).join('\n');
         output.scrollTop = output.scrollHeight;
     }
     function appendOutput(message) {
         if (!output) return;
         logQueue.push('\n' + message);
         if (!logFlushTimer) {
-            logFlushTimer = setTimeout(flushOutput, 120);
+            logFlushTimer = setTimeout(flushOutput, 250);
         }
     }
 
@@ -166,7 +166,7 @@
             finish();
             if (swapCache) { try { cache.swapCache(); } catch (e) {} }
             label.textContent = message;
-            setTimeout(function () { window.location.reload(); }, 750);
+            setTimeout(function () { window.location.reload(); }, 150);
         }
         function armWatchdog() {
             clearWatchdog();

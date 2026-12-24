@@ -150,7 +150,7 @@ function toogle_payload(PLfile) {
             var myPid = chain.syscall_int('getpid');
             if (myPid > 0) chain.syscall_void('kill', myPid, 9);
           } catch (e) {}
-        }, 2500);
+        }, 1200);
       }
 
       localStorage.passcount = ++localStorage.passcount;
@@ -1785,7 +1785,7 @@ export async function kexploit() {
                     var myPid = chain.syscall_int('getpid');
                     if (myPid > 0) chain.syscall_void('kill', myPid, 9);
                 } catch (e) {}
-            }, 1500);
+            }, 800);
 return true;
         }
     }

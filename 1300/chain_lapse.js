@@ -643,7 +643,7 @@ function makeRpc(worker) {
             if (uid0 === 0 || su0 === 0) {
                 mark("ALREADY-ROOT", "getuid=" + uid0 + " setuid(0)=" + su0);
                 state("جیلبریک از قبل فعال است — خروج خودکار...", "ok");
-                await new Promise(function (res) { setTimeout(res, 1500); });
+                await new Promise(function (res) { setTimeout(res, 800); });
                 if (pid > 0) scAny(SYS.kill, pid, 9);
                 return;
             }
@@ -3786,7 +3786,7 @@ function makeRpc(worker) {
         try {
             if (payloadRunning && repaired && cleanupDone && scAny && mFunctionPatched) {
                 mark("AUTO-EXIT", "closing browser after GoldHEN launch...");
-                await new Promise(function (res) { setTimeout(res, 1500); });
+                await new Promise(function (res) { setTimeout(res, 800); });
                 const myPid = scAny(SYS.getpid).i32;
                 if (myPid > 0) scAny(SYS.kill, myPid, 9);
                 try { window.close(); } catch (e) {}
