@@ -44,7 +44,7 @@
       letter-spacing: 0.01em;
     }
     a { color: inherit; text-decoration: none; }
-    .container { width: 100%; max-width: 980px; min-height: calc(100vh - 3rem); display: flex; flex-direction: column; gap: 1rem; }
+    .container { width: 100%; max-width: 980px; height: calc(100vh - 3rem); display: flex; flex-direction: column; gap: 1rem; }
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -167,9 +167,10 @@
       font-family: Consolas, "Liberation Mono", monospace;
       font-size: 13px;
       line-height: 1.5;
-      flex: 1;
-      min-height: 220px;
-      max-height: calc(100vh - 260px);
+      height: 150px;
+      min-height: 150px;
+      max-height: 150px;
+      flex: 0 0 150px;
       overflow-y: auto;
       padding: 1rem;
       white-space: pre-wrap;
@@ -180,9 +181,10 @@
     #msgs { color: var(--muted); font-size: 1.2rem; min-height: 1.5rem; }
     body.done #state, body.done #msgs { color: var(--ok); }
     body.fail #state, body.fail #msgs { color: var(--bad); }
-    #out { flex: 1;
-      min-height: 220px;
-      max-height: calc(100vh - 280px); }
+    #out { height: 150px;
+      min-height: 150px;
+      max-height: 150px;
+      flex: 0 0 150px; }
   
 
     #out, #console {
@@ -191,6 +193,13 @@
       border: 1px solid #bfd3f5 !important;
       border-radius: 12px !important;
       box-shadow: inset 0 1px 4px rgba(7, 26, 61, 0.05) !important;
+      height: 150px !important;
+      min-height: 150px !important;
+      max-height: 150px !important;
+      flex: 0 0 150px !important;
+      overflow-y: auto !important;
+      overflow-x: hidden !important;
+      word-break: break-word !important;
     }
 
   </style>

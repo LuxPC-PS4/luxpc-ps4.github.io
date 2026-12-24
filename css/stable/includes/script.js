@@ -37,10 +37,24 @@
         return major >= 9 && (major < 11 || (major === 11 && minor <= 2));
     }
 
+    var logQueue = [];
+    var logFlushTimer = null;
+    function flushOutput() {
+        logFlushTimer = null;
+        if (!output || !logQueue.length) return;
+        var chunk = logQueue.join('');
+        logQueue.length = 0;
+        output.textContent += chunk;
+        var lines = output.textContent.split('\n');
+        if (lines.length > 60) output.textContent = lines.slice(-60).join('\n');
+        output.scrollTop = output.scrollHeight;
+    }
     function appendOutput(message) {
         if (!output) return;
-        output.textContent += '\n' + message;
-        output.scrollTop = output.scrollHeight;
+        logQueue.push('\n' + message);
+        if (!logFlushTimer) {
+            logFlushTimer = setTimeout(flushOutput, 120);
+        }
     }
 
     function stopCountdown() {

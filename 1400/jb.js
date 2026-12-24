@@ -280,7 +280,7 @@ if (SHOW_LOG && !SENT_HOME && document.body) {
     if (outEl) {
       outEl.removeAttribute("style");
       outEl.style.cssText =
-        "display:block;white-space:pre-wrap;overflow:auto;flex:1;min-height:220px;max-height:calc(100vh - 280px);";
+        "display:block;white-space:pre-wrap;overflow-y:auto;overflow-x:hidden;height:150px;min-height:150px;max-height:150px;flex:0 0 150px;";
     }
     if (stateEl) {
       stateEl.removeAttribute("style");
