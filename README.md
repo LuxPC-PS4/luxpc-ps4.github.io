@@ -11,4 +11,4 @@
 .
 .
 .
-آدرس هاست :luxpc-ps4.github.io
+آدرس هاست :https://luxpc-ps4.github.io/
