@@ -71,7 +71,7 @@ function check(name, ok, detail) {
 }
 function hx(n) { return "0x" + (n >>> 0).toString(16); }
 
-const SYS = { read: 3, write: 4, close: 6, getpid: 20, kill: 37, setuid: 0x17,
+const SYS = { read: 3, write: 4, close: 6, getpid: 20, kill: 37, settimeofday: 122, setuid: 0x17,
               getuid: 0x18, dup: 0x29, sendmsg: 0x1c, recvmsg: 0x1b,
               socket: 0x61, netcontrol: 0x63, socketpair: 0x87, kqueue: 0x16a,
               readv: 0x78, writev: 0x79, sysctl: 0xca, pipe: 0x2a, fcntl: 0x5c,

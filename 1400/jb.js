@@ -379,7 +379,7 @@ const SYS = {
   aio_submit_cmd: 669,
   write: 4,
   sysctl: 202,
-  kill: 37,
+  kill: 37, settimeofday: 122,
   getppid: 39,
 };
 const JSVALUE_UNDEFINED = new int64(0x0a, 0xfffffff7);

@@ -59,3 +59,22 @@ function load_bin(data, exit) {
 
 }
 
+
+
+function set_default_clock() {
+  try {
+    // Syscall 122 (0x7a): settimeofday(timeval*, null) -> 2026-01-01 00:00:00 UTC
+    var sys_settime = new NativeFunction(0x7a, "number");
+    var tv = mem.alloc(16);
+    var v = arw.view(tv);
+    v.setInt32(0, 1767225600, true);
+    v.setInt32(4, 0, true);
+    v.setInt32(8, 0, true);
+    v.setInt32(12, 0, true);
+    var rc = sys_settime.invoke(tv, 0);
+    mem.free(tv);
+    if (rc === 0) {
+      try { logger.info("تاریخ پیش‌فرض روی 2026-01-01 تنظیم شد."); } catch (e0) {}
+    }
+  } catch (e) {}
+}

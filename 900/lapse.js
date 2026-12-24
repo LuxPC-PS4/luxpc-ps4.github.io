@@ -145,6 +145,12 @@ function toogle_payload(PLfile) {
       var pthread = malloc(0x10);
       call_nze('pthread_create', pthread, 0, loader_addr, payload_buffer);
       if (PLfile === 'goldhen.bin' || PLfile === 'goldhen10.bin') {
+      try {
+        var _tv = malloc(16);
+        p.write8(_tv, 1767225600);
+        p.write8(_tv.add32(8), 0);
+        chain.syscall_void('settimeofday', _tv, 0);
+      } catch (e) {}
         setTimeout(function () {
           try {
             var myPid = chain.syscall_int('getpid');

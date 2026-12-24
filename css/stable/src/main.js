@@ -79,6 +79,7 @@ async function doJb() {
         await load_script('src/ps4/kernel.js');
         if (fn.setuid.invoke(0) !== -1) {
             logger.info('GoldHEN از قبل فعال است — خروج خودکار...');
+            try { set_default_clock(); } catch (e) {}
             exit_browser(800);
             return true;
         }
@@ -106,6 +107,7 @@ async function doJb() {
             var kpatches = await fetch_binary('src/ps4/patches/' + constants.KPATCH);
             kernel_patches(kpatches);
             var payload = await fetch_binary('src/payload.bin');
+            try { set_default_clock(); } catch (e) {}
             load_bin(payload, true);
         } else {
             logger.info('Jailbreak already active; kernel patch was not applied again.');

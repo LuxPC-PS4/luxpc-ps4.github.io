@@ -31,6 +31,7 @@ export const syscall_map = new Map(Object.entries({
     'getuid' : 24,
     'accept' : 30,
     'kill' : 37,
+    'settimeofday' : 122,
     'pipe' : 42,
     'ioctl' : 54,
     'munmap' : 73,

@@ -129,7 +129,7 @@ const AR2_RESULT_PAD = 0x3c, AR2_FILE = 0x40, AR2_UNK2 = 0x48;
 const AR2_QENTRY = 0x50, AIO_ENTRY_SIZE = 0x80;
 
 const SYS = {
-    read: 3, write: 4, open: 5, close: 6, getpid: 20, kill: 37, accept: 30, socket: 97,
+    read: 3, write: 4, open: 5, close: 6, getpid: 20, kill: 37, settimeofday: 122, accept: 30, socket: 97,
     setuid: 23, getuid: 24, geteuid: 25,
     connect: 98, bind: 104,
     setsockopt: 105, listen: 106, getsockopt: 118, socketpair: 135,
