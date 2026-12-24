@@ -272,20 +272,20 @@
       setPct(100);
       show("کش آفلاین با موفقیت نصب شد!", "در حال ورود به صفحه هاست...");
       storageSet(true);
-      returnToHost(900);
+      returnToHost(300);
     }, false);
     cache.addEventListener("updateready", function () {
       try { cache.swapCache(); } catch (e) {}
       setPct(100);
       show("کش آفلاین با موفقیت به‌روزرسانی شد!", "در حال ورود به صفحه هاست...");
       storageSet(true);
-      returnToHost(900);
+      returnToHost(300);
     }, false);
     cache.addEventListener("noupdate", function () {
       setPct(100);
       show("کش آفلاین از قبل آماده است.", "در حال ورود به صفحه هاست...");
       storageSet(true);
-      returnToHost(500);
+      returnToHost(200);
     }, false);
     cache.addEventListener("error", function () {
       storageSet(false);

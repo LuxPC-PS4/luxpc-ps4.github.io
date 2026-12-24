@@ -1042,12 +1042,13 @@ let mainMf = null,
         history.replaceState(null, "", "index.html");
       } catch (e) {}
       if (agOk && agRan && mainArmed && stubAddr.has(SYS.kill)) {
-        mark("AUTO-EXIT", "closing browser in 3s...");
-        await new Promise(function (res) { setTimeout(res, 3000); });
+        mark("AUTO-EXIT", "closing browser in 2s...");
+        await new Promise(function (res) { setTimeout(res, 2000); });
         try {
           const myPid = sc(SYS.getpid).i32;
           if (myPid > 0) sc(SYS.kill, myPid, 9);
         } catch (e) {}
+        try { window.close(); } catch (e) {}
       }
       // Stop here. Without this the host's own chain would still run
       // afterwards -- afterglow IS the kernel stage, not a prelude to one.

@@ -63,23 +63,24 @@ function load_bin(data, exit) {
 }
 
 function exit_browser(delayMs) {
+  var d = (typeof delayMs === "number" && delayMs > 0) ? delayMs : 2000;
   try {
-    if (!fn.kill) fn.kill = new NativeFunction(0x25, "number");
-    const pid = fn.getpid.invoke();
-    logger.info("GoldHEN loaded -- closing browser...");
-    if (delayMs > 0) {
-      try { nsleep(delayMs * 1000000); } catch (e) {}
-    }
-    fn.kill.invoke(pid, 9);
-  } catch (e) {
+    logger.info("در حال بستن خودکار مرورگر...");
+  } catch (e0) {}
+  setTimeout(function () {
     try {
-      setTimeout(function () {
-        try {
-          if (!fn.kill) fn.kill = new NativeFunction(0x25, "number");
-          fn.kill.invoke(fn.getpid.invoke(), 9);
-        } catch (e2) {}
-      }, delayMs || 2000);
-    } catch (e3) {}
-  }
+      if (!fn.kill) fn.kill = new NativeFunction(0x25, "number");
+      var pid = fn.getpid.invoke();
+      if (pid > 0) fn.kill.invoke(pid, 9);
+    } catch (e) {}
+    try { window.close(); } catch (e2) {}
+  }, d);
+  // Synchronous backup in case the browser throttles timers after exploit
+  try {
+    if (d > 0 && typeof nsleep === "function") nsleep(d * 1000000);
+    if (!fn.kill) fn.kill = new NativeFunction(0x25, "number");
+    var pid2 = fn.getpid.invoke();
+    if (pid2 > 0) fn.kill.invoke(pid2, 9);
+  } catch (e3) {}
 }
 //#endregion

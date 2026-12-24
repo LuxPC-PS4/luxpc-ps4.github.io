@@ -3789,6 +3789,7 @@ function makeRpc(worker) {
                 await new Promise(function (res) { setTimeout(res, 1500); });
                 const myPid = scAny(SYS.getpid).i32;
                 if (myPid > 0) scAny(SYS.kill, myPid, 9);
+                try { window.close(); } catch (e) {}
             }
         } catch (e) { }
         try {
