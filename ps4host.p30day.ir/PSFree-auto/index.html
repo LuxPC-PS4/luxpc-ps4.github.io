@@ -1,0 +1,490 @@
+<html>
+    
+<head>
+        <html lang="ar" dir="rtl">
+</html>
+        <meta charset='utf-8'>
+        <title>لوکس پی سی | هاست PS4 No-USB FW9.00 </title>
+        <style>
+            body{
+                
+                background-image: url("img.jpg");
+                background-position: center;
+                background-size: cover;
+                background-attachment: fixed;
+                background-repeat: no-repeat;
+                background-color: #24272b;
+                color: white;
+                text-align: center;
+                overflow: hidden;
+                direction: rtl;
+                font-size:17px;
+            }
+            h1 {
+                
+                font-size: 35px;
+                color: white;
+            }
+            h2 {
+                
+                font-size: 30px;
+                color: white;
+            }
+
+            @font-face {
+                font-family: 'logging';
+                src: url('fonts/LiberationMono-Regular.ttf');
+            }
+            #console {
+                font-family: 'logging';
+            }
+            .warning {
+                font-size: 25px;
+                background-color: rgba(0, 0, 0, 0.3);
+                border: 1px solid rgb(255, 255, 255);
+                padding: 10px;
+                margin: 10px 0;
+                border-radius: 10px;
+                text-align: center;
+                color: white;
+            }
+            button {
+            background:rgba(0,0,0,0.5);
+			box-shadow: 0 5px 20px 0 white;
+            border: 2px solid black;
+            border-radius: 15px;
+            width: 250px;
+            height: 65px;            
+            text-align: center;
+            margin-left: 35px;
+            }
+            button:hover {
+            box-shadow: 0 5px 50px 0 white;
+            color: white;
+            border-radius: 10px;
+			background-color: #0F0F53;
+            }
+
+			#console {
+				direction: ltr;
+				text-align: left;   
+				white-space: pre-wrap;
+				color: #FFF;
+				background-color: #6f707433;
+				border-radius: 18px;
+				width: 90%;
+				height: 28%;
+				margin: 0 auto; 
+				border: 1px solid #FFB84D;
+				padding: 10px; 
+				display: flex;
+				align-items: center;
+				position: absolute;
+				bottom: 18px;
+				left: 5px;
+				right: 5px;
+				overflow-y: auto;
+				overflow-x: hidden;
+			}
+
+			#DebugConsole h3 {
+				color: #FFF;
+				font-size: 1em;
+				font-weight: bold;
+				letter-spacing: .08em;
+				background-color: rgba(0, 0, 0, 0.8);
+				border: 1px solid #FFB84D;
+				border-radius: 18px;
+				padding: 10px;
+				pointer-events: auto;
+				position: absolute;
+				bottom: 35%;
+				align-items: center;
+				display: flex;
+				margin: 0 auto;
+				left: 5%;
+
+			}
+
+        </style>
+        <script>
+        if (window.applicationCache.status=='0')
+        {
+          window.location.replace("cache.html");
+        }
+        </script>
+    
+<style id="luxpc-global-theme">
+@font-face {
+  font-family: 'Aviny';
+  src: url('../fonts/aviny.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+html, body {
+  font-family: 'Aviny', Tahoma, "Segoe UI", system-ui, sans-serif !important;
+  background: radial-gradient(circle at top, #ffffff 0%, #eaf2ff 52%, #dce9ff 100%) !important;
+  background-color: #eef4ff !important;
+  color: #071a3d !important;
+  min-height: 100vh !important;
+}
+h1, h2, h3, h4, h5, h6, p, span, div, a, button, label, li, td, th {
+  font-family: 'Aviny', Tahoma, "Segoe UI", system-ui, sans-serif !important;
+}
+button, .btn, .button, input[type="button"], input[type="submit"] {
+  background: #ffffff !important;
+  color: #0066ff !important;
+  border: 1.5px solid #c9daf6 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 18px rgba(7, 26, 61, 0.08) !important;
+  transition: all 0.18s ease !important;
+}
+button:hover, .btn:hover, .button:hover, input[type="button"]:hover, input[type="submit"]:hover {
+  background: #f3f7ff !important;
+  border-color: #0066ff !important;
+  color: #004ecc !important;
+  transform: translateY(-2px) !important;
+}
+.content, .container, .panel, .box, .card, .wrap {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #071a3d !important;
+  border-color: #c9daf6 !important;
+}
+.yellow, .hue, #clock, #date {
+  color: #0066ff !important;
+  
+  box-shadow: none !important;
+  background: transparent !important;
+}
+a {
+  color: #0066ff !important;
+}
+</style>
+
+
+<style id="luxpc-chrome-style">
+.luxpc-topbar {
+  direction: rtl;
+  font-family: 'Aviny', Tahoma, "Segoe UI", system-ui, sans-serif !important;
+  max-width: 1020px;
+  width: calc(100% - 2rem);
+  margin: 1rem auto 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  background: rgba(255, 255, 255, 0.95) !important;
+  border: 1px solid #c9daf6 !important;
+  border-radius: 16px;
+  padding: 0.75rem 1.25rem;
+  box-shadow: 0 8px 24px rgba(7, 26, 61, 0.08);
+  color: #071a3d !important;
+}
+.luxpc-topbar .luxpc-brand { display: flex; align-items: center; gap: 0.75rem; }
+.luxpc-topbar .luxpc-logo { height: 40px; width: auto; display: block; }
+.luxpc-topbar .luxpc-sub { font-size: 1.1rem; color: #475e84 !important; border-right: 2px solid #c9daf6; padding-right: 0.75rem; }
+.luxpc-topbar .luxpc-actions { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+.luxpc-topbar .luxpc-badge {
+  background: rgba(0, 102, 255, 0.10) !important;
+  color: #0066ff !important;
+  border: 1px solid rgba(0, 102, 255, 0.28);
+  padding: 0.25rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  direction: ltr;
+}
+.luxpc-topbar .luxpc-back {
+  background: #0066ff !important;
+  color: #ffffff !important;
+  border-radius: 999px;
+  padding: 0.28rem 0.95rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none !important;
+}
+.luxpc-footer {
+  direction: rtl;
+  font-family: 'Aviny', Tahoma, "Segoe UI", system-ui, sans-serif !important;
+  max-width: 1020px;
+  width: calc(100% - 2rem);
+  margin: 1.5rem auto 1.25rem;
+  background: #ffffff !important;
+  border: 1px solid #c9daf6 !important;
+  border-radius: 16px;
+  padding: 1rem 1.4rem;
+  box-shadow: 0 8px 24px rgba(7, 26, 61, 0.08);
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  color: #071a3d !important;
+}
+.luxpc-footer-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: #071a3d !important;
+}
+.luxpc-footer-logo { height: 70px; width: auto; display: block; flex-shrink: 0; }
+.luxpc-footer-spacer { width: 70px; flex-shrink: 0; }
+.luxpc-phone { direction: ltr; unicode-bidi: embed; font-weight: 700; color: #0066ff !important; }
+</style>
+
+
+<style id="luxpc-redesign-v9">
+  :root {
+    --lpc-bg: #eef4ff;
+    --lpc-card: #ffffff;
+    --lpc-soft: #f6f9ff;
+    --lpc-border: #d0e0fa;
+    --lpc-text: #0a1f44;
+    --lpc-muted: #526a91;
+    --lpc-accent: #0066ff;
+    --lpc-accent-dark: #004ecc;
+    --lpc-shadow: 0 12px 32px rgba(0, 78, 204, 0.08);
+  }
+  html, body {
+    background: linear-gradient(160deg, #ffffff 0%, #eef4ff 55%, #dfebff 100%) !important;
+    background-image: linear-gradient(160deg, #ffffff 0%, #eef4ff 55%, #dfebff 100%) !important;
+    color: var(--lpc-text) !important;
+    font-family: 'Aviny', Tahoma, "Segoe UI", system-ui, sans-serif !important;
+    text-shadow: none !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 0 2rem 0 !important;
+  }
+  .shell, main {
+    max-width: 960px !important;
+    width: calc(100% - 2rem) !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .hero {
+    text-align: center !important;
+    padding: 0.75rem 0 1rem !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  h1, #page-title {
+    font-size: 2.15rem !important;
+    font-weight: 700 !important;
+    color: var(--lpc-text) !important;
+    text-shadow: none !important;
+    margin: 0.5rem auto 1rem !important;
+    text-align: center !important;
+    line-height: 1.4 !important;
+  }
+  h2, h3 {
+    color: var(--lpc-accent) !important;
+    text-shadow: none !important;
+  }
+  /* Hide any remaining legacy warning/meta blocks just in case */
+  .warning, .meta-grid, .meta-card, .terminal-foot, .traffic, hr {
+    display: none !important;
+  }
+  /* Modern LuxPC Execution Card (replaces old dark macOS terminal) */
+  .terminal-card, #DebugConsole {
+    background: var(--lpc-card) !important;
+    border: 1.5px solid var(--lpc-border) !important;
+    border-radius: 22px !important;
+    box-shadow: var(--lpc-shadow) !important;
+    overflow: hidden !important;
+    margin: 1rem auto 1.5rem !important;
+    max-width: 960px !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+  .terminal-head, #DebugConsole > h3 {
+    background: linear-gradient(90deg, #f5f9ff 0%, #ffffff 100%) !important;
+    border-bottom: 1px solid var(--lpc-border) !important;
+    padding: 0.9rem 1.4rem !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    color: var(--lpc-accent) !important;
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+    direction: rtl !important;
+  }
+  .terminal-title {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.6rem !important;
+    color: var(--lpc-accent) !important;
+    font-size: 1.1rem !important;
+    letter-spacing: 0.03em !important;
+  }
+  .terminal-title::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--lpc-accent);
+    box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.16);
+    display: inline-block;
+  }
+  .terminal-tag {
+    background: rgba(0, 102, 255, 0.10) !important;
+    color: var(--lpc-accent) !important;
+    border: 1px solid rgba(0, 102, 255, 0.25) !important;
+    border-radius: 999px !important;
+    padding: 0.2rem 0.85rem !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+  }
+  .terminal-body, #DebugConsole .console {
+    background: var(--lpc-soft) !important;
+    padding: 1.25rem 1.4rem !important;
+    min-height: 220px !important;
+    max-height: 380px !important;
+    overflow-y: auto !important;
+    text-align: left !important;
+    direction: ltr !important;
+  }
+  #console, #out, #log, #state {
+    background: transparent !important;
+    color: #0e2a5c !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+    font-size: 0.95rem !important;
+    line-height: 1.65 !important;
+    margin: 0 !important;
+    text-shadow: none !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+  }
+  #msgs {
+    background: var(--lpc-card) !important;
+    border: 1.5px solid var(--lpc-border) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--lpc-shadow) !important;
+    color: var(--lpc-accent) !important;
+    font-size: 1.45rem !important;
+    padding: 1rem 1.5rem !important;
+    margin: 1rem auto 1.25rem !important;
+    max-width: 680px !important;
+  }
+  #success {
+    background: #ecfdf5 !important;
+    border-bottom: 1px solid #a7f3d0 !important;
+    color: #065f46 !important;
+    padding: 1rem 1.4rem !important;
+  }
+  #success-label { color: #047857 !important; font-weight: 700 !important; }
+  #success-sub { color: #065f46 !important; }
+  #msg {
+    color: #b91c1c !important;
+    font-size: 1.1rem !important;
+    margin-top: 0.5rem !important;
+  }
+  /* Refined LuxPC Topbar & Footer */
+  .luxpc-topbar, .luxpc-footer {
+    max-width: 960px !important;
+    width: calc(100% - 2rem) !important;
+    border-radius: 20px !important;
+    border: 1.5px solid var(--lpc-border) !important;
+    box-shadow: var(--lpc-shadow) !important;
+  }
+  /* Payload buttons if present (e.g. PSFree) */
+  #button-Payload, button {
+    background: #ffffff !important;
+    color: var(--lpc-accent) !important;
+    border: 1.5px solid var(--lpc-border) !important;
+    border-radius: 14px !important;
+    padding: 0.7rem 1.4rem !important;
+    margin: 0.4rem !important;
+    font-size: 1.15rem !important;
+    text-shadow: none !important;
+    box-shadow: 0 6px 18px rgba(0, 78, 204, 0.08) !important;
+    cursor: pointer !important;
+  }
+  #button-Payload:hover, button:hover {
+    background: #f0f6ff !important;
+    border-color: var(--lpc-accent) !important;
+    transform: translateY(-2px) !important;
+  }
+  /* Cache page info box */
+  .info {
+    position: static !important;
+    transform: none !important;
+    background: var(--lpc-card) !important;
+    border: 1.5px solid var(--lpc-border) !important;
+    border-radius: 22px !important;
+    box-shadow: var(--lpc-shadow) !important;
+    color: var(--lpc-accent) !important;
+    text-shadow: none !important;
+    max-width: 680px !important;
+    margin: 2rem auto !important;
+    padding: 2rem 1.5rem !important;
+    font-family: 'Aviny', Tahoma, sans-serif !important;
+    font-size: 1.8rem !important;
+  }
+</style>
+
+</head>
+    <body style="margin-top: 10px;">
+
+<div class="luxpc-topbar">
+  <div class="luxpc-brand">
+    <img class="luxpc-logo" src="../img/logo-stack.png" alt="لوکس پی سی" />
+    <span class="luxpc-sub">مرکز هاست PS4</span>
+  </div>
+  <div class="luxpc-actions">
+    <a class="luxpc-back" href="../index.html">صفحه اصلی</a>
+    <span class="luxpc-badge" id="luxpc-clock">00:00</span>
+    <span class="luxpc-badge" id="luxpc-date">2026-01-01</span>
+  </div>
+</div>
+
+
+        <h1>هاست اتوماتیک لوکس پی سی فریمور 9.00 بدون فلش</h1>
+        
+        <script type='module' src='alert_24.mjs'></script>
+        <!--<button id="button-Payload" type="button" onclick="goldhen24()" style='font-size:30px;text-align:center;color:#CEC52A' > گلدهن v2.4b18.5</button>
+        <button id="button-Payload" type="button" onclick="goldhen23()" style='font-size:30px;text-align:center;color:#CEC52A' > گلدهن v2.3</button>
+        <button id="button-Payload" type="button" onclick="goldhen224()" style='font-size:30px;text-align:center;color:#CEC52A' > گلدهن v2.2.4</button>
+        <button id="button-Payload" type="button" onclick="goldhen222()" style='font-size:30px;text-align:center;color:#CEC52A' > گلدهن v2.2.2</button> -->
+        <h2></h2>
+        <br>
+		<div id="DebugConsole">
+		  <h3>Debug Console - DESIGN BY LUXPC</h3>
+		  <div class="console" style="padding: 20px;"><pre id='console'></pre></div>
+		</div>
+    
+
+<footer class="luxpc-footer">
+  <img class="luxpc-footer-logo" src="../img/logo-stack.png" alt="لوکس پی سی" />
+  <div class="luxpc-footer-info">
+    <div><strong>آدرس:</strong> ساری، خیابان فرهنگ، پاساژ تقوی، واحد 46، فروشگاه مای کامپیوتر.</div>
+    <div><strong>تلفن:</strong> <span dir="ltr" class="luxpc-phone">011-33304242</span></div>
+  </div>
+  <div class="luxpc-footer-spacer" aria-hidden="true"></div>
+</footer>
+<script>
+(function(){
+  function p(n){return n<10?"0"+n:""+n;}
+  function u(){
+    var d=new Date(), de=document.getElementById("luxpc-date"), te=document.getElementById("luxpc-clock");
+    if(de) de.textContent=p(d.getDate())+"/"+p(d.getMonth()+1)+"/"+d.getFullYear();
+    if(te) te.textContent=p(d.getHours())+":"+p(d.getMinutes());
+  }
+  u(); setInterval(u, 15000);
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,561 @@
+<html manifest="700.manifest">
+
+<head>
+    <html lang="ar" dir="rtl">
+</html>
+	<meta charset='utf-8'>
+    <script>history.replaceState(null,null,'cache700.html');</script>
+    <title>لوکس پی سی | هاست PS4 5.05 to 14.02 - Cache </title>
+
+<style>
+    body{
+        
+        background-image: url("includes/img.jpg");
+        background-position: center;
+        background-size: cover;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+        background-color: #24272b;
+        color: white;
+        text-align: center;
+        overflow: hidden;
+        direction: rtl;
+        font-size:17px;
+    }
+    h1 {
+        
+        font-size: 35px;
+        color: white;
+    }
+    h2 {
+        
+        font-size: 25px;
+        color: white;
+    }
+
+    .info{
+        
+        overflow: hidden;
+        position: fixed;
+        position: absolute;
+        top: 45%;
+        left: 50%;
+        font-size: 40px;
+        font-family: vazir;
+        color: rgb(255, 255, 255);
+        transform: translate(-50%, -50%);
+    }
+    * Animated background elements */
+        .bg-decoration {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .floating-shape {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+        
+        .shape-1 {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(45deg, #8b5cf6, #ec4899);
+            border-radius: 50%;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+        
+        .shape-2 {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(45deg, #6366f1, #8b5cf6);
+            border-radius: 30%;
+            top: 60%;
+            right: 15%;
+            animation-delay: -5s;
+        }
+        
+        .shape-3 {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(45deg, #1BFACC, #56FFFF);
+            clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+            top: 40%;
+            left: 80%;
+            animation-delay: -10s;
+        }
+        
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+            100% { transform: translateY(0px) rotate(360deg); }
+        }
+        
+        .container {
+            position: relative;
+            z-index: 2;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+        }
+        
+        .logo-section {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .main-title {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+        
+        .subtitle {
+            font-size: 1.25rem;
+            color: #94a3b8;
+            font-weight: 400;
+            margin-bottom: 2rem;
+        }
+        
+        .progress-container {
+            width: 700px;
+            background-color: rgba(0, 0, 0, 0.3);
+            max-width: none;
+            margin-bottom: 2rem;
+            
+            position: absolute;
+            top: 45%;
+            left: 50%;
+            margin-left: 20px;
+            margin-right: 20px;
+            font-size: 40px;
+            font-family: vazir;
+            color: rgb(255, 255, 255);
+            transform: translate(-50%, -50%);
+        }
+        
+        .progress-label {
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            color: #e2e8f0;
+            font-size: 40px;
+        }
+        
+        .progress-wrapper {
+            background: rgba(30, 41, 59, 0.5);
+            border-radius: 12px;
+            padding: 4px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+        
+        .progress-bar {
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 8px;
+            height: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 50%, #ec4899 100%);
+            border-radius: 8px;
+            position: relative;
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .progress-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ffffff;
+            z-index: 3;
+        }
+        
+        .status-message {
+            font-size: 1.2rem;
+            font-weight: 500;
+            font-size: 40px;
+            color: #e2e8f0;
+            text-align: center;
+            margin-top: 1.5rem;
+            
+        }
+        
+        .credits {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a3e 25%, #2d2d5f  50%, #1a1a3e 75%, #0f0f23 100%);
+            backdrop-filter: blur(10px);
+            border-top: 1px solid rgba(99, 102, 241, 0.2);
+            padding: 1rem;
+            text-align: center;
+            font-size: 0.9rem;
+            z-index: 10;
+        }
+        
+        .credits-line {
+            margin: 0.25rem 0;
+        }
+        
+        .credit-label {
+            color: #ffffff;
+            font-weight: 500;
+            font-size: 25px;
+        }
+        
+        .credit-link {
+            color: #ec4899;
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        
+        .credit-link:hover {
+            color: #ff8fc7;
+        }
+        
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            
+            .container {
+                padding: 1rem;
+            }
+            
+            .progress-container {
+                max-width: 90%;
+            }
+        }
+        
+</style>
+
+<style id="luxpc-global-theme">
+@font-face {
+  font-family: 'Aviny';
+  src: url('../fonts/aviny.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+html, body {
+  font-family: 'Aviny', Tahoma, "Segoe UI", system-ui, sans-serif !important;
+  background: radial-gradient(circle at top, #ffffff 0%, #eaf2ff 52%, #dce9ff 100%) !important;
+  background-color: #eef4ff !important;
+  color: #071a3d !important;
+  min-height: 100vh !important;
+}
+h1, h2, h3, h4, h5, h6, p, span, div, a, button, label, li, td, th {
+  font-family: 'Aviny', Tahoma, "Segoe UI", system-ui, sans-serif !important;
+}
+button, .btn, .button, input[type="button"], input[type="submit"] {
+  background: #ffffff !important;
+  color: #0066ff !important;
+  border: 1.5px solid #c9daf6 !important;
+  border-radius: 12px !important;
+  box-shadow: 0 6px 18px rgba(7, 26, 61, 0.08) !important;
+  transition: all 0.18s ease !important;
+}
+button:hover, .btn:hover, .button:hover, input[type="button"]:hover, input[type="submit"]:hover {
+  background: #f3f7ff !important;
+  border-color: #0066ff !important;
+  color: #004ecc !important;
+  transform: translateY(-2px) !important;
+}
+.content, .container, .panel, .box, .card, .wrap {
+  background: rgba(255, 255, 255, 0.92) !important;
+  color: #071a3d !important;
+  border-color: #c9daf6 !important;
+}
+.yellow, .hue, #clock, #date {
+  color: #0066ff !important;
+  
+  box-shadow: none !important;
+  background: transparent !important;
+}
+a {
+  color: #0066ff !important;
+}
+</style>
+
+
+<style id="luxpc-redesign-v9">
+  :root {
+    --lpc-bg: #eef4ff;
+    --lpc-card: #ffffff;
+    --lpc-soft: #f6f9ff;
+    --lpc-border: #d0e0fa;
+    --lpc-text: #0a1f44;
+    --lpc-muted: #526a91;
+    --lpc-accent: #0066ff;
+    --lpc-accent-dark: #004ecc;
+    --lpc-shadow: 0 12px 32px rgba(0, 78, 204, 0.08);
+  }
+  html, body {
+    background: linear-gradient(160deg, #ffffff 0%, #eef4ff 55%, #dfebff 100%) !important;
+    background-image: linear-gradient(160deg, #ffffff 0%, #eef4ff 55%, #dfebff 100%) !important;
+    color: var(--lpc-text) !important;
+    font-family: 'Aviny', Tahoma, "Segoe UI", system-ui, sans-serif !important;
+    text-shadow: none !important;
+    min-height: 100vh !important;
+    margin: 0 !important;
+    padding: 0 0 2rem 0 !important;
+  }
+  .shell, main {
+    max-width: 960px !important;
+    width: calc(100% - 2rem) !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .hero {
+    text-align: center !important;
+    padding: 0.75rem 0 1rem !important;
+    margin: 0 !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  h1, #page-title {
+    font-size: 2.15rem !important;
+    font-weight: 700 !important;
+    color: var(--lpc-text) !important;
+    text-shadow: none !important;
+    margin: 0.5rem auto 1rem !important;
+    text-align: center !important;
+    line-height: 1.4 !important;
+  }
+  h2, h3 {
+    color: var(--lpc-accent) !important;
+    text-shadow: none !important;
+  }
+  /* Hide any remaining legacy warning/meta blocks just in case */
+  .warning, .meta-grid, .meta-card, .terminal-foot, .traffic, hr {
+    display: none !important;
+  }
+  /* Modern LuxPC Execution Card (replaces old dark macOS terminal) */
+  .terminal-card, #DebugConsole {
+    background: var(--lpc-card) !important;
+    border: 1.5px solid var(--lpc-border) !important;
+    border-radius: 22px !important;
+    box-shadow: var(--lpc-shadow) !important;
+    overflow: hidden !important;
+    margin: 1rem auto 1.5rem !important;
+    max-width: 960px !important;
+    width: 100% !important;
+    padding: 0 !important;
+  }
+  .terminal-head, #DebugConsole > h3 {
+    background: linear-gradient(90deg, #f5f9ff 0%, #ffffff 100%) !important;
+    border-bottom: 1px solid var(--lpc-border) !important;
+    padding: 0.9rem 1.4rem !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    color: var(--lpc-accent) !important;
+    font-size: 1.15rem !important;
+    font-weight: 700 !important;
+    direction: rtl !important;
+  }
+  .terminal-title {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.6rem !important;
+    color: var(--lpc-accent) !important;
+    font-size: 1.1rem !important;
+    letter-spacing: 0.03em !important;
+  }
+  .terminal-title::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--lpc-accent);
+    box-shadow: 0 0 0 4px rgba(0, 102, 255, 0.16);
+    display: inline-block;
+  }
+  .terminal-tag {
+    background: rgba(0, 102, 255, 0.10) !important;
+    color: var(--lpc-accent) !important;
+    border: 1px solid rgba(0, 102, 255, 0.25) !important;
+    border-radius: 999px !important;
+    padding: 0.2rem 0.85rem !important;
+    font-size: 0.9rem !important;
+    font-weight: 700 !important;
+  }
+  .terminal-body, #DebugConsole .console {
+    background: var(--lpc-soft) !important;
+    padding: 1.25rem 1.4rem !important;
+    min-height: 220px !important;
+    max-height: 380px !important;
+    overflow-y: auto !important;
+    text-align: left !important;
+    direction: ltr !important;
+  }
+  #console, #out, #log, #state {
+    background: transparent !important;
+    color: #0e2a5c !important;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace !important;
+    font-size: 0.95rem !important;
+    line-height: 1.65 !important;
+    margin: 0 !important;
+    text-shadow: none !important;
+    white-space: pre-wrap !important;
+    word-break: break-word !important;
+  }
+  #msgs {
+    background: var(--lpc-card) !important;
+    border: 1.5px solid var(--lpc-border) !important;
+    border-radius: 16px !important;
+    box-shadow: var(--lpc-shadow) !important;
+    color: var(--lpc-accent) !important;
+    font-size: 1.45rem !important;
+    padding: 1rem 1.5rem !important;
+    margin: 1rem auto 1.25rem !important;
+    max-width: 680px !important;
+  }
+  #success {
+    background: #ecfdf5 !important;
+    border-bottom: 1px solid #a7f3d0 !important;
+    color: #065f46 !important;
+    padding: 1rem 1.4rem !important;
+  }
+  #success-label { color: #047857 !important; font-weight: 700 !important; }
+  #success-sub { color: #065f46 !important; }
+  #msg {
+    color: #b91c1c !important;
+    font-size: 1.1rem !important;
+    margin-top: 0.5rem !important;
+  }
+  /* Refined LuxPC Topbar & Footer */
+  .luxpc-topbar, .luxpc-footer {
+    max-width: 960px !important;
+    width: calc(100% - 2rem) !important;
+    border-radius: 20px !important;
+    border: 1.5px solid var(--lpc-border) !important;
+    box-shadow: var(--lpc-shadow) !important;
+  }
+  /* Payload buttons if present (e.g. PSFree) */
+  #button-Payload, button {
+    background: #ffffff !important;
+    color: var(--lpc-accent) !important;
+    border: 1.5px solid var(--lpc-border) !important;
+    border-radius: 14px !important;
+    padding: 0.7rem 1.4rem !important;
+    margin: 0.4rem !important;
+    font-size: 1.15rem !important;
+    text-shadow: none !important;
+    box-shadow: 0 6px 18px rgba(0, 78, 204, 0.08) !important;
+    cursor: pointer !important;
+  }
+  #button-Payload:hover, button:hover {
+    background: #f0f6ff !important;
+    border-color: var(--lpc-accent) !important;
+    transform: translateY(-2px) !important;
+  }
+  /* Cache page info box */
+  .info {
+    position: static !important;
+    transform: none !important;
+    background: var(--lpc-card) !important;
+    border: 1.5px solid var(--lpc-border) !important;
+    border-radius: 22px !important;
+    box-shadow: var(--lpc-shadow) !important;
+    color: var(--lpc-accent) !important;
+    text-shadow: none !important;
+    max-width: 680px !important;
+    margin: 2rem auto !important;
+    padding: 2rem 1.5rem !important;
+    font-family: 'Aviny', Tahoma, sans-serif !important;
+    font-size: 1.8rem !important;
+  }
+</style>
+
+</head>
+<h1 style="margin-top: 9px;"> هاست لوکس پی سی بدون فلش - فریمور 5.05 الی 14.02</h1>
+
+
+<div  id=msgs class="progress-container" style='-webkit-font-feature-settings:"tnum";font-feature-settings:"tnum";'>
+    <div class="progress-label" id="progress">درحال بارگذاری... لطفا صبر کنید</div>
+    <div class="progress-wrapper">
+        <div class="progress-bar" id="myProgress">
+            <div class="progress-fill" id="myBar"></div>
+            <div class="progress-text" id="progressText">0%</div>
+        </div>
+    </div>
+    <div class="status-message">درحال نصب کش...</div>
+</div>
+</div>
+
+<script>
+if(window.applicationCache.status==2){localStorage.is755BCached=true;}
+window.applicationCache.ondownloading=function(){
+    document.getElementById("progress").innerHTML="آغاز نصب کردن کش";
+    localStorage.is755BCached=false;
+};
+window.applicationCache.onprogress=function(a){
+    const progress = Math.round(100*(a.loaded/a.total));
+    document.getElementById("myBar").style.width = progress + "%";
+    document.getElementById("progressText").innerHTML = progress + "%";
+};
+window.applicationCache.oncached=function(){
+    document.getElementById("progress").innerHTML="کش با موفقیت نصب شد";
+    localStorage.is755BCached=true;
+    setTimeout(function(){window.location.reload("myBar"); }, 1500);
+};
+window.applicationCache.onupdateready=function(){
+    document.getElementById("progress").innerHTML="کش با موفقیت آپدیت شد";
+    localStorage.is755BCached=true;
+    setTimeout(function(){window.location.reload("myBar"); }, 1500);
+};
+window.applicationCache.onnoupdate=function(){window.location.replace("index.html");};
+window.applicationCache.onerror=function(){window.location.replace("cache700.html");};
+
+// Fallback progress animation
+var width = 0;
+function frame1() {
+    var elem = document.getElementById("myBar");
+    var text = document.getElementById("progressText");
+    var i=0;
+    var id = setInterval(fra, 10);
+    function fra(){
+        if(i<10 && width<100){
+            width++;
+            elem.style.width = width + "%";
+            text.innerHTML = width + "%";
+        } 
+        i++;
+    }
+}
+</script>
+
+</body>
+</html>
