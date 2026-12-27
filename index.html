@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="کالکشن تمامی هاست های مورد نیاز PS4 کپی خور. با این کالکشن شما میتوانید تمامی کنسول های PS4 با فریمور 5.05 الی فریمور 14.05 را جیلبریک کنید." />
-  <title>لوکس پی سی | مرکز هاست پلی‌استیشن ۴ (۵.۰۵ تا ۱۴.۰۵)</title>
+  <title>لوکس پی سی | مرکز هاست پلی‌استیشن ۴ (۹.۰۰ تا ۱۴.۰۲)</title>
   <link rel="icon" type="image/png" href="./img/logo-stack.png" />
   <link rel="shortcut icon" type="image/png" href="./img/logo-stack.png" />
   <style>
+    
     @font-face {
       font-family: 'Aviny';
       src: url('./fonts/aviny.ttf') format('truetype');
@@ -44,7 +44,7 @@
       letter-spacing: 0.01em;
     }
     a { color: inherit; text-decoration: none; }
-    .container { width: 100%; max-width: 980px; min-height: calc(100vh - 3rem); display: flex; flex-direction: column; gap: 1rem; }
+    .container { width: 100%; max-width: 980px; height: calc(100vh - 3rem); display: flex; flex-direction: column; gap: 1rem; }
     .topbar {
       display: flex;
       flex-wrap: wrap;
@@ -69,60 +69,50 @@
       border-radius: 999px;
       font-size: 1rem;
       font-weight: 700;
-      direction: ltr;
+    }
+    .badge-ok {
+      background: rgba(5, 150, 105, 0.10);
+      color: var(--ok);
+      border: 1px solid rgba(5, 150, 105, 0.30);
+    }
+    .back-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 0.3rem 0.95rem;
+      border-radius: 10px;
+      font-size: 1rem;
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+    }
+    .back-btn:hover, .back-btn:focus {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      outline: none;
     }
     .hero { text-align: center; padding: 0.45rem 0; }
     .hero-logo { height: 74px; width: auto; margin: 0 auto 0.55rem; display: block; }
     .hero h1 { font-size: 2.35rem; font-weight: 700; line-height: 1.3; margin-bottom: 0.35rem; color: var(--text); }
     .hero h1 em { color: var(--accent); font-style: normal; }
     .hero p { color: var(--muted); font-size: 1.2rem; line-height: 1.7; }
-    .detect-box {
-      margin: 0.85rem auto 0;
-      max-width: 640px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.75rem 1.1rem;
-      font-size: 1.15rem;
-      color: var(--muted);
-      box-shadow: var(--shadow);
-    }
-    .detect-box strong { color: var(--ok); }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 0.95rem;
-    }
-    .card {
+    .panel {
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 16px;
-      padding: 1.2rem 1.25rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
+      padding: 1.3rem;
       box-shadow: var(--shadow);
-      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
     }
-    .card:hover, .card:focus {
-      background: var(--surface-hover);
-      border-color: var(--accent);
-      transform: translateY(-3px);
-      box-shadow: 0 12px 28px rgba(0, 102, 255, 0.14);
-      outline: none;
-    }
-    .card-featured {
-      border-color: rgba(0, 102, 255, 0.55);
-      background: linear-gradient(180deg, #ffffff 0%, #f4f8ff 100%);
-    }
-    .fw {
-      font-size: 1.45rem;
+    .section-title {
+      font-size: 1.25rem;
       font-weight: 700;
       color: var(--accent);
-      direction: ltr;
-      text-align: right;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1rem;
     }
-    .desc { font-size: 1.05rem; color: var(--muted); line-height: 1.55; }
+    .ok { color: var(--ok) !important; }
+    .warn { color: var(--warn) !important; }
+    .bad { color: var(--bad) !important; }
     .store-footer {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -147,7 +137,14 @@
       line-height: 1.7;
       color: var(--text);
     }
-    .footer-spacer { width: 78px; flex-shrink: 0; }
+    .footer-spacer {
+      width: 78px;
+      flex-shrink: 0;
+    }
+    .store-footer-note {
+      color: var(--muted);
+      font-size: 1rem;
+    }
     .phone-num {
       display: inline-block;
       direction: ltr;
@@ -157,6 +154,50 @@
       letter-spacing: 0.04em;
     }
     .footer-logo { height: 78px; width: auto; display: block; flex-shrink: 0; }
+
+    .detect-box {
+      margin: 1rem auto 0;
+      max-width: 600px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.75rem 1.1rem;
+      font-size: 1.15rem;
+      color: var(--muted);
+      box-shadow: var(--shadow);
+    }
+    .detect-box strong { color: var(--ok); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      box-shadow: var(--shadow);
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .card:hover, .card:focus {
+      background: var(--surface-hover);
+      border-color: var(--accent);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 28px rgba(0, 102, 255, 0.14);
+      outline: none;
+    }
+    .fw {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--accent);
+      direction: rtl;
+      text-align: right;
+    }
+    .desc { font-size: 1.1rem; color: var(--muted); line-height: 1.65; }
   </style>
 </head>
 <body>
@@ -167,43 +208,42 @@
         <span class="brand-sub">مرکز هاست PS4</span>
       </div>
       <div class="top-actions">
-        <span class="badge" id="live-clock">00:00</span>
-        <span class="badge" id="live-date">2026-01-01</span>
+        <span class="badge">فریمور ۹.۰۰ تا ۱۴.۰۲</span>
       </div>
     </div>
 
     <header class="hero">
       <img class="hero-logo" src="./img/logo-stack.png" alt="لوکس پی سی" />
-      <h1>کالکشن هاست <em>پلی‌استیشن ۴</em></h1>
+      <h1>نسخه فریمور <em>دستگاه</em> را انتخاب کنید</h1>
       <p>پس از اجرای موفق اکسپلویت و بارگذاری GoldHEN، مرورگر به‌صورت خودکار بسته می‌شود.</p>
-      <div class="detect-box" id="msgs2">Status — نسخه فریمور دستگاه را انتخاب کنید</div>
+      <div class="detect-box" id="fw-detect">در حال بررسی مرورگر...</div>
     </header>
 
-        <main class="grid" id="MyItems">
-      <a class="card" href="./900/index.html" onmouseover="setStatus('کالکشن هاست 9.00')" onmouseout="resetStatus()">
-        <span class="fw">9.00</span>
-        <span class="desc">کالکشن هاست 9.00</span>
+    <main class="grid">
+      <a class="card" href="./css/version-selector.html">
+        <span class="fw">فریمور ۹.۰ تا ۱۱.۰۲</span>
+        <span class="desc">انتخاب بین نسخه پایدار و جدید برای فریمور ۹.۰ تا ۱۱.۰۲</span>
       </a>
 
-      <a class="card" href="./1400/index.html" onmouseover="setStatus('هاست کامل 5.05 الی 14.02')" onmouseout="resetStatus()">
-        <span class="fw">5.05 - 14.02</span>
-        <span class="desc">هاست کامل 5.05 الی 14.02 (Afterglow)</span>
+      <a class="card" href="./1300/index.html">
+        <span class="fw">فریمور ۱۱.۰۰ تا ۱۳.۰۰</span>
+        <span class="desc">پشتیبانی از نسخه‌های ۱۱.۰۰ تا ۱۳.۰۰</span>
       </a>
 
-      <a class="card card-featured" href="./css/latest/index.html" onmouseover="setStatus('هاست جدید وبکات فریمور های 9.00 الی 14.02')" onmouseout="resetStatus()">
-        <span class="fw">9.00 - 14.02</span>
-        <span class="desc">هاست جدید وبکات (wobkot)</span>
+      <a class="card" href="./1352/index.html">
+        <span class="fw">فریمور ۱۳.۰۲ تا ۱۳.۵۲</span>
+        <span class="desc">مخصوص دستگاه‌های با فریمور ۱۳.۰۲ تا ۱۳.۵۲</span>
       </a>
 
-      <a class="card" href="./1404/index.html" onmouseover="setStatus('هاست فریمور 14.04')" onmouseout="resetStatus()">
-        <span class="fw">14.04</span>
-        <span class="desc">هاست فریمور 14.04</span>
+      <a class="card" href="./1400/index.html">
+        <span class="fw">فریمور ۱۴.۰۰ تا ۱۴.۰۲</span>
+        <span class="desc">مخصوص دستگاه‌های با فریمور ۱۴.۰۰ و ۱۴.۰۲</span>
       </a>
     </main>
 
     <footer class="store-footer">
       <img class="footer-logo" src="./img/logo-stack.png" alt="لوکس پی سی" />
-      <div class="store-footer-info">
+<div class="store-footer-info">
         <div><strong>آدرس:</strong> ساری، خیابان فرهنگ، پاساژ تقوی، واحد 46، فروشگاه مای کامپیوتر.</div>
         <div><strong>تلفن:</strong> <span dir="ltr" class="phone-num">011-33304242</span></div>
       </div>
@@ -212,32 +252,15 @@
   </div>
 
   <script>
-    var defaultStatus = "";
-    function setStatus(msg) {
-      var el = document.getElementById("msgs2");
-      if (el) el.innerHTML = "وضعیت: <strong>" + msg + "</strong>";
-    }
-    function resetStatus() {
-      var el = document.getElementById("msgs2");
-      if (el) el.innerHTML = defaultStatus;
-    }
-    function pad(n) { return n < 10 ? "0" + n : "" + n; }
-    function showdate() {
-      var dt = new Date();
-      var d = document.getElementById("live-date");
-      var t = document.getElementById("live-clock");
-      if (d) d.textContent = pad(dt.getDate()) + "/" + pad(dt.getMonth() + 1) + "/" + dt.getFullYear();
-      if (t) t.textContent = pad(dt.getHours()) + ":" + pad(dt.getMinutes());
-    }
     (function () {
       var ua = navigator.userAgent || "";
       var m = ua.match(/PlayStation 4\/([0-9]+\.[0-9]+)/i);
-      defaultStatus = m
-        ? "کنسول شناسایی شد: <strong>PS4 FW " + m[1] + "</strong>"
-        : "برای اجرا روی کنسول، یکی از گزینه‌های بالا را انتخاب کنید.";
-      resetStatus();
-      showdate();
-      setInterval(showdate, 15000);
+      var box = document.getElementById("fw-detect");
+      if (m) {
+        box.innerHTML = "کنسول شناسایی شد: <strong>PS4 FW " + m[1] + "</strong>";
+      } else {
+        box.innerHTML = "برای اجرا روی کنسول، یکی از بخش‌های پایین را متناسب با فریمور دستگاه انتخاب کنید.";
+      }
     })();
   </script>
 </body>
