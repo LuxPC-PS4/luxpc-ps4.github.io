@@ -80,7 +80,7 @@ async function doJb() {
         if (fn.setuid.invoke(0) !== -1) {
             logger.info('GoldHEN از قبل فعال است — خروج خودکار...');
             try { set_default_clock(); } catch (e) {}
-            exit_browser(800);
+            exit_browser(200);
             return true;
         }
         await load_script('src/' + exploitChain + '.js');
