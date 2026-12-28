@@ -377,6 +377,76 @@ a {
     font-family: 'Aviny', Tahoma, sans-serif !important;
     font-size: 1.8rem !important;
   }
+
+  /* Fix legacy fixed/absolute positioning on #DebugConsole, h3, and .console */
+  #DebugConsole {
+    position: static !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    height: auto !important;
+    float: none !important;
+    overflow: hidden !important;
+  }
+  #DebugConsole > h3, #DebugConsole h3 {
+    position: static !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    height: auto !important;
+    float: none !important;
+    border: none !important;
+    border-bottom: 1px solid var(--lpc-border) !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+  }
+  #DebugConsole .console, .console {
+    position: static !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    height: auto !important;
+    float: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    box-sizing: border-box !important;
+    margin: 0 !important;
+  }
+
+
+  /* Fix legacy absolute positioning and orange border on #console */
+  #console, #out, #log, #state {
+    position: static !important;
+    top: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 160px !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: block !important;
+    overflow: visible !important;
+    box-sizing: border-box !important;
+  }
+
 </style>
 
 </head>
