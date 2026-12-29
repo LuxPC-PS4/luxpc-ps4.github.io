@@ -171,6 +171,37 @@
       letter-spacing: 0.04em;
     }
     .footer-logo { height: 78px; width: auto; display: block; flex-shrink: 0; }
+
+    .date-ribbon {
+      width: 100%;
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+      color: #ffffff;
+      border: 1px solid #991b1b;
+      border-radius: 14px;
+      padding: 0.75rem 1.2rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+      text-align: center;
+      font-size: 1.15rem;
+      line-height: 1.65;
+      box-shadow: 0 8px 22px rgba(220, 38, 38, 0.28);
+    }
+    .date-ribbon-tag {
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      border-radius: 999px;
+      padding: 0.1rem 0.7rem;
+      font-weight: bold;
+      font-size: 1.05rem;
+      white-space: nowrap;
+    }
+    .date-ribbon strong {
+      color: #fef08a;
+      font-weight: bold;
+    }
   </style>
 </head>
 <body>
@@ -184,6 +215,12 @@
         <span class="badge" id="live-clock">00:00</span>
         <span class="badge" id="live-date">2026-01-01</span>
       </div>
+    </div>
+
+
+    <div class="date-ribbon" role="alert">
+      <span class="date-ribbon-tag">توجه مهم</span>
+      <span>برای تنظیم خودکار ساعت و تاریخ کنسول، در تنظیمات <strong>GoldHEN</strong> مطمئن شوید گزینه <strong>BinLoader Server (پورت 9090)</strong> روشن است.</span>
     </div>
 
     <header class="hero">
@@ -251,5 +288,46 @@
       setInterval(showdate, 15000);
     })();
   </script>
+
+  <script>
+  (function () {
+    function saveEpoch(ms) {
+      if (!ms || isNaN(ms)) return;
+      var sec = Math.floor(ms / 1000);
+      // Sanity check: must be >= 2024-01-01 and < 2038-01-01
+      if (sec < 1704067200 || sec > 2147483640) return;
+      var dt = new Date(sec * 1000);
+      function p(n) { return n < 10 ? "0" + n : "" + n; }
+      var label = dt.getFullYear() + "/" + p(dt.getMonth() + 1) + "/" + p(dt.getDate());
+      try {
+        window.localStorage.setItem("luxpc_saved_epoch", String(sec));
+        window.localStorage.setItem("luxpc_saved_date", label);
+      } catch (e) {}
+    }
+
+    // Try getting exact server time via HEAD request (works even if PS4 clock is reset to 1970)
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open("HEAD", window.location.href, true);
+      xhr.timeout = 4000;
+      xhr.onreadystatechange = function () {
+        if (xhr.readyState === 2 || xhr.readyState === 4) {
+          var serverDate = xhr.getResponseHeader("Date");
+          if (serverDate) {
+            saveEpoch(Date.parse(serverDate));
+          } else {
+            saveEpoch(Date.now());
+          }
+        }
+      };
+      xhr.onerror = function () { saveEpoch(Date.now()); };
+      xhr.ontimeout = xhr.onerror;
+      xhr.send();
+    } catch (e) {
+      saveEpoch(Date.now());
+    }
+  }());
+  </script>
+
 </body>
 </html>

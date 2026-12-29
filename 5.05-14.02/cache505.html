@@ -627,5 +627,40 @@ function frame1() {
 }
 </script>
 
+
+  <script>
+  (function () {
+    var TARGET_DATE = "2026/01/01";
+    var fired = false;
+
+    function showDateNotice() {
+      if (fired) return;
+      fired = true;
+      try { window.localStorage.setItem("luxpc_target_date", "2026-01-01"); } catch (e) {}
+      try {
+        var existing = document.getElementById("luxpc-date-notice");
+        if (existing) return;
+        var el = document.createElement("div");
+        el.id = "luxpc-date-notice";
+        el.style.cssText = "position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:99999;background:rgba(15,23,42,0.95);color:#f8fafc;border:1px solid #38bdf8;border-radius:10px;padding:10px 18px;font-family:tahoma,sans-serif;font-size:13px;direction:rtl;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,0.45);max-width:92vw;";
+        el.textContent = "کش آفلاین آماده شد — پس از لود شدن GoldHEN، تاریخ دستگاه به‌صورت خودکار روی " + TARGET_DATE + " تنظیم می‌شود.";
+        document.body.appendChild(el);
+      } catch (e) {}
+    }
+
+    var ac = window.applicationCache;
+    if (ac) {
+      ac.addEventListener("cached", showDateNotice, false);
+      ac.addEventListener("updateready", showDateNotice, false);
+      ac.addEventListener("noupdate", showDateNotice, false);
+      if (!navigator.onLine || ac.status === ac.IDLE || ac.status === ac.UPDATEREADY) {
+        setTimeout(showDateNotice, 300);
+      }
+    } else if (!navigator.onLine) {
+      setTimeout(showDateNotice, 300);
+    }
+  }());
+  </script>
+
 </body>
 </html>
