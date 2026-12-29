@@ -514,6 +514,116 @@ a {
 
 </style>
 
+
+<style id="luxpc-match-wobkot-layout">
+  html, body {
+    padding: 0 0 0.5rem 0 !important;
+  }
+  /* Keep topbar, hero title, and footer identical in scale to wobkot/goldhen/index.html */
+  .luxpc-topbar {
+    margin: 1rem auto 1.25rem !important;
+    padding: 0.75rem 1.25rem !important;
+  }
+  .luxpc-topbar .luxpc-logo {
+    height: 40px !important;
+  }
+  .hero {
+    padding: 0.75rem 0 0.65rem !important;
+    margin: 0 !important;
+  }
+  h1, #page-title {
+    font-size: 2.15rem !important;
+    line-height: 1.4 !important;
+    margin: 0.5rem auto 0.5rem !important;
+  }
+  #msg {
+    margin: 0.5rem auto 0 !important;
+    padding: 0.55rem 1.1rem !important;
+    font-size: 1.08rem !important;
+    line-height: 1.5 !important;
+  }
+  .terminal-card {
+    margin: 0.75rem auto 1.5rem !important;
+  }
+  .terminal-head {
+    min-height: 54px !important;
+    padding: 0.9rem 1.4rem !important;
+  }
+  #success {
+    padding: 0.7rem 1.4rem !important;
+  }
+  /* Exact fixed log body dimensions (matches wobkot reference; never shrinks or grows on heavy logs) */
+  .terminal-body {
+    height: 260px !important;
+    min-height: 260px !important;
+    max-height: 260px !important;
+    padding: 1.25rem 1.4rem !important;
+    overflow: hidden !important;
+    box-sizing: border-box !important;
+    display: -webkit-flex !important;
+    display: flex !important;
+    -webkit-flex-direction: column !important;
+    flex-direction: column !important;
+  }
+  #state {
+    -webkit-flex: 0 0 auto !important;
+    flex: 0 0 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: 28px !important;
+    margin: 0 0 8px 0 !important;
+    padding: 0 !important;
+    text-align: center !important;
+    font-size: 0.92rem !important;
+    line-height: 1.4 !important;
+    overflow: hidden !important;
+    white-space: nowrap !important;
+    text-overflow: ellipsis !important;
+  }
+  #state:empty {
+    display: none !important;
+    margin: 0 !important;
+  }
+  #console, #out, #log {
+    -webkit-flex: 1 1 auto !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    height: auto !important;
+    max-height: 100% !important;
+    width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    box-sizing: border-box !important;
+    font-size: 0.95rem !important;
+    line-height: 1.65 !important;
+  }
+  .luxpc-footer {
+    margin: 1.5rem auto 1rem !important;
+    padding: 1rem 1.4rem !important;
+  }
+  .luxpc-footer-logo {
+    height: 70px !important;
+  }
+  .luxpc-footer-spacer {
+    width: 70px !important;
+  }
+  .luxpc-footer-info {
+    font-size: 1.1rem !important;
+    line-height: 1.65 !important;
+    gap: 0.25rem !important;
+  }
+  @media (max-width: 640px) {
+    .terminal-body {
+      height: 220px !important;
+      min-height: 220px !important;
+      max-height: 220px !important;
+      padding: 0.9rem 1rem !important;
+    }
+  }
+</style>
+
 </head>
 <body>
 
@@ -547,6 +657,7 @@ a {
       <div class="terminal-body">
         <pre id="console" aria-live="polite"></pre>
       </div>
+    </section>
   </main>
 
 
