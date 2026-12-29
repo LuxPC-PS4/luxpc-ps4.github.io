@@ -555,60 +555,78 @@ a {
   u(); setInterval(u, 15000);
 })();
 </script>
+
+
   <script>
   (function () {
     if (window.__luxpcAutoSetDateInit) return;
     window.__luxpcAutoSetDateInit = true;
 
-    // Read saved epoch from localStorage (captured when online on main page); fallback: 2026-01-01 12:00 UTC
-    var DEFAULT_EPOCH = 1767268800;
-    var targetEpoch = DEFAULT_EPOCH;
-    var targetLabel = "2026/01/01";
-    try {
-      var savedSec = parseInt(window.localStorage.getItem("luxpc_saved_epoch"), 10);
-      if (savedSec && savedSec >= 1704067200 && savedSec <= 2147483640) {
-        targetEpoch = savedSec;
-        var savedLbl = window.localStorage.getItem("luxpc_saved_date");
-        if (savedLbl) targetLabel = savedLbl;
-      }
-    } catch (e) {}
+    var DEFAULT_EPOCH = 1767268800; // 2026-01-01 12:00:00 UTC fallback
+    var MIN_EPOCH = 1704067200;     // 2024-01-01 00:00:00 UTC
+    var MAX_EPOCH = 2147483640;     // < 2038-01-19 (signed 32-bit safe)
 
-    // 58-byte x86-64 payload: clock_settime(0, targetEpoch) + settimeofday(targetEpoch)
-    var PAYLOAD = new Uint8Array([
-      0x55, 0x48, 0x89, 0xe5, 0x48, 0x83, 0xec, 0x20,
-      0x48, 0xc7, 0xc0,
-      (targetEpoch) & 0xff,
-      (targetEpoch >> 8) & 0xff,
-      (targetEpoch >> 16) & 0xff,
-      (targetEpoch >> 24) & 0xff,
-      0x48, 0x89, 0x04, 0x24, 0x48, 0x31, 0xc0, 0x48, 0x89,
-      0x44, 0x24, 0x08, 0xb8, 0xe9, 0x00, 0x00, 0x00,
-      0x31, 0xff, 0x48, 0x89, 0xe6, 0x0f, 0x05, 0xb8,
-      0x7a, 0x00, 0x00, 0x00, 0x48, 0x89, 0xe7, 0x31,
-      0xf6, 0x0f, 0x05, 0x31, 0xc0, 0x48, 0x89, 0xec,
-      0x5d, 0xc3
-    ]);
+    function getTarget() {
+      var epoch = DEFAULT_EPOCH;
+      var label = "2026/01/01";
+      try {
+        var savedSec = parseInt(window.localStorage.getItem("luxpc_saved_epoch"), 10);
+        if (savedSec && savedSec >= MIN_EPOCH && savedSec <= MAX_EPOCH) {
+          epoch = savedSec;
+          var savedLbl = window.localStorage.getItem("luxpc_saved_date");
+          if (savedLbl) label = savedLbl;
+        }
+      } catch (e) {}
+      return { epoch: epoch, label: label };
+    }
+
+    function buildPayload(epoch) {
+      // 58-byte x86-64 payload: clock_settime(0, epoch) + settimeofday(epoch)
+      return new Uint8Array([
+        0x55, 0x48, 0x89, 0xe5, 0x48, 0x83, 0xec, 0x20,
+        0x48, 0xc7, 0xc0,
+        epoch & 0xff,
+        (epoch >> 8) & 0xff,
+        (epoch >> 16) & 0xff,
+        (epoch >> 24) & 0xff,
+        0x48, 0x89, 0x04, 0x24, 0x48, 0x31, 0xc0, 0x48, 0x89,
+        0x44, 0x24, 0x08, 0xb8, 0xe9, 0x00, 0x00, 0x00,
+        0x31, 0xff, 0x48, 0x89, 0xe6, 0x0f, 0x05, 0xb8,
+        0x7a, 0x00, 0x00, 0x00, 0x48, 0x89, 0xe7, 0x31,
+        0xf6, 0x0f, 0x05, 0x31, 0xc0, 0x48, 0x89, 0xec,
+        0x5d, 0xc3
+      ]);
+    }
 
     var done = false;
     var attempts = 0;
     var MAX_ATTEMPTS = 12;
 
-    function showToast(msg) {
+    function showToast(label) {
       try {
         var el = document.getElementById("luxpc-date-toast");
         if (!el) {
           el = document.createElement("div");
           el.id = "luxpc-date-toast";
-          el.style.cssText = "position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;background:rgba(15,23,42,0.95);color:#38bdf8;border:1px solid #38bdf8;border-radius:10px;padding:8px 16px;font-family:tahoma,sans-serif;font-size:13px;direction:rtl;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,0.45);";
+          el.style.cssText = "position:fixed;top:14px;left:50%;transform:translateX(-50%);z-index:99999;background:rgba(15,23,42,0.95);color:#38bdf8;border:1px solid #38bdf8;border-radius:10px;padding:8px 16px;font-family:tahoma,sans-serif;font-size:13px;direction:rtl;text-align:center;line-height:1.7;box-shadow:0 6px 20px rgba(0,0,0,0.45);max-width:92vw;";
           document.body.appendChild(el);
         }
-        el.textContent = msg;
+        el.innerHTML = "تاریخ دستگاه به‌صورت خودکار روی <span dir=\"ltr\" style=\"display:inline-block;margin:0 3px;color:#fef08a;font-weight:bold;\">" + label + "</span> تنظیم شد.";
       } catch (e) {}
     }
 
     function sendDatePayload() {
       if (done || attempts >= MAX_ATTEMPTS) return;
       attempts++;
+      var retryScheduled = false;
+      function scheduleRetry() {
+        if (!done && !retryScheduled && attempts < MAX_ATTEMPTS) {
+          retryScheduled = true;
+          setTimeout(sendDatePayload, 3000);
+        }
+      }
+      var target = getTarget();
+      var payload = buildPayload(target.epoch);
       try {
         var xhr = new XMLHttpRequest();
         xhr.open("POST", "http://127.0.0.1:9090", true);
@@ -616,33 +634,32 @@ a {
         xhr.onreadystatechange = function () {
           if (xhr.readyState === 4) {
             if (xhr.status === 200 || (xhr.status === 0 && xhr.responseText !== "")) {
-              done = true;
-              showToast("تاریخ دستگاه به‌صورت خودکار روی " + targetLabel + " تنظیم شد");
+              if (!done) {
+                done = true;
+                showToast(target.label);
+              }
+            } else if (!done) {
+              scheduleRetry();
             }
           }
         };
         xhr.onload = function () {
-          done = true;
-          showToast("تاریخ دستگاه به‌صورت خودکار روی " + targetLabel + " تنظیم شد");
-        };
-        xhr.onerror = function () {
-          if (!done && attempts < MAX_ATTEMPTS) {
-            setTimeout(sendDatePayload, 3000);
+          if (!done) {
+            done = true;
+            showToast(target.label);
           }
         };
-        xhr.ontimeout = xhr.onerror;
-        xhr.send(PAYLOAD.buffer);
+        xhr.onerror = scheduleRetry;
+        xhr.ontimeout = scheduleRetry;
+        xhr.send(payload.buffer);
       } catch (e) {
-        if (!done && attempts < MAX_ATTEMPTS) {
-          setTimeout(sendDatePayload, 3000);
-        }
+        scheduleRetry();
       }
     }
 
     setTimeout(sendDatePayload, 4000);
   }());
   </script>
-
 
 </body>
 </html>

@@ -172,30 +172,39 @@
     }
     .footer-logo { height: 78px; width: auto; display: block; flex-shrink: 0; }
 
+    .ltr-term {
+      direction: ltr;
+      unicode-bidi: isolate;
+      display: inline-block;
+      margin: 0 0.2rem;
+      font-family: Tahoma, "Segoe UI", system-ui, sans-serif;
+      font-size: 0.9em;
+      letter-spacing: 0.01em;
+    }
     .date-ribbon {
       width: 100%;
       background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
       color: #ffffff;
       border: 1px solid #991b1b;
       border-radius: 14px;
-      padding: 0.75rem 1.2rem;
+      padding: 0.8rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 0.65rem;
+      gap: 0.55rem;
       flex-wrap: wrap;
       text-align: center;
       font-size: 1.15rem;
-      line-height: 1.65;
+      line-height: 1.85;
       box-shadow: 0 8px 22px rgba(220, 38, 38, 0.28);
     }
     .date-ribbon-tag {
       background: rgba(255, 255, 255, 0.2);
       border: 1px solid rgba(255, 255, 255, 0.45);
       border-radius: 999px;
-      padding: 0.1rem 0.7rem;
+      padding: 0.1rem 0.75rem;
       font-weight: bold;
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       white-space: nowrap;
     }
     .date-ribbon strong {
@@ -220,7 +229,7 @@
 
     <div class="date-ribbon" role="alert">
       <span class="date-ribbon-tag">توجه مهم</span>
-      <span>برای تنظیم خودکار ساعت و تاریخ کنسول، در تنظیمات <strong>GoldHEN</strong> مطمئن شوید گزینه <strong>BinLoader Server (پورت 9090)</strong> روشن است.</span>
+      <span>برای تنظیم خودکار ساعت و تاریخ کنسول، در تنظیمات <strong class="ltr-term">GoldHEN</strong> مطمئن شوید گزینه <strong class="ltr-term">BinLoader Server</strong> (پورت <strong class="ltr-term">9090</strong>) روشن است.</span>
     </div>
 
     <header class="hero">
@@ -291,41 +300,79 @@
 
   <script>
   (function () {
-    function saveEpoch(ms) {
-      if (!ms || isNaN(ms)) return;
+    var MIN_EPOCH = 1704067200; // 2024-01-01 00:00:00 UTC
+    var MAX_EPOCH = 2147483640; // < 2038-01-19 (signed 32-bit safe for mov rax, imm32)
+    var clockOffsetMs = 0;
+
+    function p(n) { return n < 10 ? "0" + n : "" + n; }
+
+    function updateLiveBadges(dt) {
+      try {
+        var d = document.getElementById("live-date");
+        var t = document.getElementById("live-clock");
+        if (d) d.textContent = p(dt.getDate()) + "/" + p(dt.getMonth() + 1) + "/" + dt.getFullYear();
+        if (t) t.textContent = p(dt.getHours()) + ":" + p(dt.getMinutes());
+      } catch (e) {}
+    }
+
+    function saveEpoch(ms, isServer) {
+      if (!ms || isNaN(ms)) return false;
       var sec = Math.floor(ms / 1000);
-      // Sanity check: must be >= 2024-01-01 and < 2038-01-01
-      if (sec < 1704067200 || sec > 2147483640) return;
+      if (sec < MIN_EPOCH || sec > MAX_EPOCH) return false;
       var dt = new Date(sec * 1000);
-      function p(n) { return n < 10 ? "0" + n : "" + n; }
       var label = dt.getFullYear() + "/" + p(dt.getMonth() + 1) + "/" + p(dt.getDate());
       try {
         window.localStorage.setItem("luxpc_saved_epoch", String(sec));
         window.localStorage.setItem("luxpc_saved_date", label);
+        if (isServer) {
+          clockOffsetMs = ms - Date.now();
+          window.localStorage.setItem("luxpc_clock_offset", String(clockOffsetMs));
+          updateLiveBadges(dt);
+        }
       } catch (e) {}
+      return true;
     }
 
-    // Try getting exact server time via HEAD request (works even if PS4 clock is reset to 1970)
-    try {
-      var xhr = new XMLHttpRequest();
-      xhr.open("HEAD", window.location.href, true);
-      xhr.timeout = 4000;
-      xhr.onreadystatechange = function () {
-        if (xhr.readyState === 2 || xhr.readyState === 4) {
-          var serverDate = xhr.getResponseHeader("Date");
-          if (serverDate) {
-            saveEpoch(Date.parse(serverDate));
-          } else {
-            saveEpoch(Date.now());
+    // 1. Save immediately from device clock if valid (covers quick clicks before HEAD returns)
+    saveEpoch(Date.now(), false);
+
+    // 2. Fetch authoritative online time from server HTTP Date header (handles PS4 consoles with reset clock)
+    if (navigator.onLine !== false) {
+      var savedFromServer = false;
+      try {
+        var baseUrl = window.location.href.split("#")[0];
+        var sep = baseUrl.indexOf("?") === -1 ? "?" : "&";
+        var xhr = new XMLHttpRequest();
+        xhr.open("HEAD", baseUrl + sep + "_luxt=" + Date.now(), true);
+        xhr.timeout = 4000;
+        xhr.onreadystatechange = function () {
+          if (savedFromServer) return;
+          if (xhr.readyState === 2 || xhr.readyState === 4) {
+            var serverDate = xhr.getResponseHeader("Date");
+            if (serverDate) {
+              var parsed = Date.parse(serverDate);
+              if (saveEpoch(parsed, true)) {
+                savedFromServer = true;
+              }
+            }
           }
-        }
-      };
-      xhr.onerror = function () { saveEpoch(Date.now()); };
-      xhr.ontimeout = xhr.onerror;
-      xhr.send();
-    } catch (e) {
-      saveEpoch(Date.now());
+        };
+        xhr.onerror = function () {
+          if (!savedFromServer) saveEpoch(Date.now(), false);
+        };
+        xhr.ontimeout = xhr.onerror;
+        xhr.send();
+      } catch (e) {
+        saveEpoch(Date.now(), false);
+      }
     }
+
+    // Keep live badges aligned with server offset if available
+    setInterval(function () {
+      if (clockOffsetMs !== 0) {
+        updateLiveBadges(new Date(Date.now() + clockOffsetMs));
+      }
+    }, 15000);
   }());
   </script>
 
